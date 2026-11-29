@@ -1,51 +1,87 @@
 {
-  "schema_version": "0.1.0",
-  "generated_at": "2026-02-02",
+  "schema_version": "0.2.0",
   "source": {
-    "eval_runs": [
-      "hls_edit_zero_shot__fpx",
-      "hls_edit_zero_shot__dataflow"
+    "kind": "committed_analysis_csv",
+    "files": [
+      "hls_eval_experiments/hls_edit_zero_shot__fpx/data/pass_rates.csv",
+      "hls_eval_experiments/hls_edit_zero_shot__dataflow/data/pass_rates.csv",
+      "hls_eval_experiments/hls_edit_zero_shot__label/data/pass_rates.csv",
+      "hls_eval_experiments/hls_edit_zero_shot__loop_tile/data/pass_rates.csv",
+      "hls_eval_experiments/hls_gen_zero_shot__main/data/pass_rates.csv",
+      "hls_eval_experiments/hls_gen_agent_miniswe/data/pass_rates.csv",
+      "hls_eval_experiments/hls_gen_agent_pi/data/pass_rates.csv"
     ],
-    "note": "Dummy data structured like aggregated pass@k outputs. Replace with generated JSON."
+    "note": "Archived experiment summaries; this generator does not run evaluations or refresh models."
   },
   "metrics": [
-    {"id": "pass_rate", "label": "Pass Rate (avg over benchmarks)"}
+    {
+      "id": "pass_rate",
+      "label": "Pass rate across benchmarks"
+    }
   ],
   "tasks": [
     {
-      "id": "edit_fpx",
-      "label": "Zero-Shot Edit: Fixed-Point Translation",
-      "tags": ["edit", "fpx"]
+      "id": "hls_edit_zero_shot__fpx",
+      "label": "Zero-shot edit: fixed-point translation"
     },
     {
-      "id": "edit_dataflow",
-      "label": "Zero-Shot Edit: Dataflow",
-      "tags": ["edit", "dataflow"]
+      "id": "hls_edit_zero_shot__dataflow",
+      "label": "Zero-shot edit: dataflow"
+    },
+    {
+      "id": "hls_edit_zero_shot__label",
+      "label": "Zero-shot edit: loop labeling"
+    },
+    {
+      "id": "hls_edit_zero_shot__loop_tile",
+      "label": "Zero-shot edit: loop tiling"
+    },
+    {
+      "id": "hls_gen_zero_shot__main",
+      "label": "Zero-shot generation"
+    },
+    {
+      "id": "hls_gen_agent_miniswe",
+      "label": "Agent generation: mini-swe-agent"
+    },
+    {
+      "id": "hls_gen_agent_pi",
+      "label": "Agent generation: Pi"
     }
   ],
   "models": [
     {
-      "id": "deepseek_v3",
-      "label": "DeepSeek V3",
-      "provider": "together",
-      "model_name": "deepseek-ai/DeepSeek-V3"
+      "id": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "label": "Qwen/Qwen2.5-Coder-32B-Instruct"
     },
     {
-      "id": "qwen_2_5_coder_32b",
-      "label": "Qwen2.5 Coder 32B",
-      "provider": "together",
-      "model_name": "Qwen/Qwen2.5-Coder-32B-Instruct"
+      "id": "deepseek-ai/DeepSeek-V3",
+      "label": "deepseek-ai/DeepSeek-V3"
     },
     {
-      "id": "llama_3_70b",
-      "label": "Llama 3 70B",
-      "provider": "together",
-      "model_name": "meta-llama/Llama-3-70b-chat-hf"
+      "id": "deepseek/deepseek-v4-flash",
+      "label": "deepseek/deepseek-v4-flash"
+    },
+    {
+      "id": "meta-llama/Llama-3-70b-chat-hf",
+      "label": "meta-llama/Llama-3-70b-chat-hf"
+    },
+    {
+      "id": "meta-llama/Llama-3-8b-chat-hf",
+      "label": "meta-llama/Llama-3-8b-chat-hf"
+    },
+    {
+      "id": "openai/gpt-oss-120b",
+      "label": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "openai/gpt-oss-20b",
+      "label": "openai/gpt-oss-20b"
     }
   ],
   "results": [
     {
-      "task_id": "edit_fpx",
+      "task_id": "hls_edit_zero_shot__fpx",
       "metrics": [
         {
           "metric_id": "pass_rate",
@@ -54,36 +90,43 @@
               "k": 1,
               "runs": [
                 {
-                  "model_id": "deepseek_v3",
-                  "model_label": "DeepSeek V3",
-                  "score": 0.54,
+                  "model_id": "deepseek-ai/DeepSeek-V3",
+                  "model_label": "deepseek-ai/DeepSeek-V3",
                   "breakdown": {
-                    "pass_parse": 0.88,
-                    "pass_compile": 0.62,
-                    "pass_tb": 0.42,
-                    "pass_synth": 0.23
+                    "pass_compile": 0.781132075471698,
+                    "pass_parse": 1,
+                    "pass_synth": 0.750943396226415,
+                    "pass_tb": 0.7245283018867924
                   }
                 },
                 {
-                  "model_id": "qwen_2_5_coder_32b",
-                  "model_label": "Qwen2.5 Coder 32B",
-                  "score": 0.48,
+                  "model_id": "meta-llama/Llama-3-70b-chat-hf",
+                  "model_label": "meta-llama/Llama-3-70b-chat-hf",
                   "breakdown": {
-                    "pass_parse": 0.82,
-                    "pass_compile": 0.55,
-                    "pass_tb": 0.35,
-                    "pass_synth": 0.20
+                    "pass_compile": 0.569811320754717,
+                    "pass_parse": 1,
+                    "pass_synth": 0.5132075471698113,
+                    "pass_tb": 0.5433962264150943
                   }
                 },
                 {
-                  "model_id": "llama_3_70b",
-                  "model_label": "Llama 3 70B",
-                  "score": 0.37,
+                  "model_id": "meta-llama/Llama-3-8b-chat-hf",
+                  "model_label": "meta-llama/Llama-3-8b-chat-hf",
                   "breakdown": {
-                    "pass_parse": 0.74,
-                    "pass_compile": 0.41,
-                    "pass_tb": 0.22,
-                    "pass_synth": 0.10
+                    "pass_compile": 0.5583333333333333,
+                    "pass_parse": 1,
+                    "pass_synth": 0.45,
+                    "pass_tb": 0.43333333333333335
+                  }
+                },
+                {
+                  "model_id": "Qwen/Qwen2.5-Coder-32B-Instruct",
+                  "model_label": "Qwen/Qwen2.5-Coder-32B-Instruct",
+                  "breakdown": {
+                    "pass_compile": 0.6754716981132075,
+                    "pass_parse": 1,
+                    "pass_synth": 0.6981132075471698,
+                    "pass_tb": 0.6264150943396227
                   }
                 }
               ]
@@ -92,36 +135,43 @@
               "k": 5,
               "runs": [
                 {
-                  "model_id": "deepseek_v3",
-                  "model_label": "DeepSeek V3",
-                  "score": 0.72,
+                  "model_id": "deepseek-ai/DeepSeek-V3",
+                  "model_label": "deepseek-ai/DeepSeek-V3",
                   "breakdown": {
-                    "pass_parse": 0.95,
-                    "pass_compile": 0.81,
-                    "pass_tb": 0.61,
-                    "pass_synth": 0.39
+                    "pass_compile": 0.7924528301886793,
+                    "pass_parse": 1,
+                    "pass_synth": 0.8113207547169812,
+                    "pass_tb": 0.7358490566037735
                   }
                 },
                 {
-                  "model_id": "qwen_2_5_coder_32b",
-                  "model_label": "Qwen2.5 Coder 32B",
-                  "score": 0.66,
+                  "model_id": "meta-llama/Llama-3-70b-chat-hf",
+                  "model_label": "meta-llama/Llama-3-70b-chat-hf",
                   "breakdown": {
-                    "pass_parse": 0.91,
-                    "pass_compile": 0.77,
-                    "pass_tb": 0.53,
-                    "pass_synth": 0.33
+                    "pass_compile": 0.6226415094339622,
+                    "pass_parse": 1,
+                    "pass_synth": 0.5660377358490566,
+                    "pass_tb": 0.6037735849056604
                   }
                 },
                 {
-                  "model_id": "llama_3_70b",
-                  "model_label": "Llama 3 70B",
-                  "score": 0.52,
+                  "model_id": "meta-llama/Llama-3-8b-chat-hf",
+                  "model_label": "meta-llama/Llama-3-8b-chat-hf",
                   "breakdown": {
-                    "pass_parse": 0.86,
-                    "pass_compile": 0.63,
-                    "pass_tb": 0.40,
-                    "pass_synth": 0.21
+                    "pass_compile": 0.625,
+                    "pass_parse": 1,
+                    "pass_synth": 0.5416666666666666,
+                    "pass_tb": 0.4791666666666667
+                  }
+                },
+                {
+                  "model_id": "Qwen/Qwen2.5-Coder-32B-Instruct",
+                  "model_label": "Qwen/Qwen2.5-Coder-32B-Instruct",
+                  "breakdown": {
+                    "pass_compile": 0.6981132075471698,
+                    "pass_parse": 1,
+                    "pass_synth": 0.7169811320754716,
+                    "pass_tb": 0.660377358490566
                   }
                 }
               ]
@@ -131,7 +181,7 @@
       ]
     },
     {
-      "task_id": "edit_dataflow",
+      "task_id": "hls_edit_zero_shot__dataflow",
       "metrics": [
         {
           "metric_id": "pass_rate",
@@ -140,36 +190,548 @@
               "k": 1,
               "runs": [
                 {
-                  "model_id": "deepseek_v3",
-                  "model_label": "DeepSeek V3",
-                  "score": 0.61,
+                  "model_id": "deepseek-ai/DeepSeek-V3",
+                  "model_label": "deepseek-ai/DeepSeek-V3",
                   "breakdown": {
-                    "pass_parse": 0.90,
-                    "pass_compile": 0.70,
-                    "pass_tb": 0.50,
-                    "pass_synth": 0.31
+                    "pass_compile": 0.9642857142857143,
+                    "pass_parse": 1,
+                    "pass_synth": 0.4857142857142857,
+                    "pass_tb": 0.9642857142857143
                   }
                 },
                 {
-                  "model_id": "qwen_2_5_coder_32b",
-                  "model_label": "Qwen2.5 Coder 32B",
-                  "score": 0.52,
+                  "model_id": "meta-llama/Llama-3-70b-chat-hf",
+                  "model_label": "meta-llama/Llama-3-70b-chat-hf",
                   "breakdown": {
-                    "pass_parse": 0.86,
-                    "pass_compile": 0.63,
-                    "pass_tb": 0.41,
-                    "pass_synth": 0.25
+                    "pass_compile": 0.7999999999999999,
+                    "pass_parse": 1,
+                    "pass_synth": 0.6071428571428571,
+                    "pass_tb": 0.7999999999999999
                   }
                 },
                 {
-                  "model_id": "llama_3_70b",
-                  "model_label": "Llama 3 70B",
-                  "score": 0.42,
+                  "model_id": "meta-llama/Llama-3-8b-chat-hf",
+                  "model_label": "meta-llama/Llama-3-8b-chat-hf",
                   "breakdown": {
-                    "pass_parse": 0.78,
-                    "pass_compile": 0.48,
-                    "pass_tb": 0.30,
-                    "pass_synth": 0.15
+                    "pass_compile": 0.3071428571428571,
+                    "pass_parse": 1,
+                    "pass_synth": 0.09285714285714285,
+                    "pass_tb": 0.3071428571428571
+                  }
+                },
+                {
+                  "model_id": "Qwen/Qwen2.5-Coder-32B-Instruct",
+                  "model_label": "Qwen/Qwen2.5-Coder-32B-Instruct",
+                  "breakdown": {
+                    "pass_compile": 0.8928571428571429,
+                    "pass_parse": 1,
+                    "pass_synth": 0.24285714285714285,
+                    "pass_tb": 0.8928571428571429
+                  }
+                }
+              ]
+            },
+            {
+              "k": 5,
+              "runs": [
+                {
+                  "model_id": "deepseek-ai/DeepSeek-V3",
+                  "model_label": "deepseek-ai/DeepSeek-V3",
+                  "breakdown": {
+                    "pass_compile": 0.9642857142857143,
+                    "pass_parse": 1,
+                    "pass_synth": 0.5714285714285714,
+                    "pass_tb": 0.9642857142857143
+                  }
+                },
+                {
+                  "model_id": "meta-llama/Llama-3-70b-chat-hf",
+                  "model_label": "meta-llama/Llama-3-70b-chat-hf",
+                  "breakdown": {
+                    "pass_compile": 0.8928571428571429,
+                    "pass_parse": 1,
+                    "pass_synth": 0.6785714285714286,
+                    "pass_tb": 0.8928571428571429
+                  }
+                },
+                {
+                  "model_id": "meta-llama/Llama-3-8b-chat-hf",
+                  "model_label": "meta-llama/Llama-3-8b-chat-hf",
+                  "breakdown": {
+                    "pass_compile": 0.35714285714285715,
+                    "pass_parse": 1,
+                    "pass_synth": 0.21428571428571427,
+                    "pass_tb": 0.35714285714285715
+                  }
+                },
+                {
+                  "model_id": "Qwen/Qwen2.5-Coder-32B-Instruct",
+                  "model_label": "Qwen/Qwen2.5-Coder-32B-Instruct",
+                  "breakdown": {
+                    "pass_compile": 0.8928571428571429,
+                    "pass_parse": 1,
+                    "pass_synth": 0.2857142857142857,
+                    "pass_tb": 0.8928571428571429
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "hls_edit_zero_shot__label",
+      "metrics": [
+        {
+          "metric_id": "pass_rate",
+          "k_values": [
+            {
+              "k": 1,
+              "runs": [
+                {
+                  "model_id": "deepseek-ai/DeepSeek-V3",
+                  "model_label": "deepseek-ai/DeepSeek-V3",
+                  "breakdown": {
+                    "pass_compile": 1,
+                    "pass_parse": 1,
+                    "pass_synth": 1,
+                    "pass_tb": 1
+                  }
+                },
+                {
+                  "model_id": "meta-llama/Llama-3-70b-chat-hf",
+                  "model_label": "meta-llama/Llama-3-70b-chat-hf",
+                  "breakdown": {
+                    "pass_compile": 0.9071428571428571,
+                    "pass_parse": 1,
+                    "pass_synth": 0.9071428571428571,
+                    "pass_tb": 0.9
+                  }
+                },
+                {
+                  "model_id": "meta-llama/Llama-3-8b-chat-hf",
+                  "model_label": "meta-llama/Llama-3-8b-chat-hf",
+                  "breakdown": {
+                    "pass_compile": 0.39285714285714285,
+                    "pass_parse": 1,
+                    "pass_synth": 0.39285714285714285,
+                    "pass_tb": 0.39285714285714285
+                  }
+                },
+                {
+                  "model_id": "Qwen/Qwen2.5-Coder-32B-Instruct",
+                  "model_label": "Qwen/Qwen2.5-Coder-32B-Instruct",
+                  "breakdown": {
+                    "pass_compile": 1,
+                    "pass_parse": 1,
+                    "pass_synth": 1,
+                    "pass_tb": 1
+                  }
+                }
+              ]
+            },
+            {
+              "k": 5,
+              "runs": [
+                {
+                  "model_id": "deepseek-ai/DeepSeek-V3",
+                  "model_label": "deepseek-ai/DeepSeek-V3",
+                  "breakdown": {
+                    "pass_compile": 1,
+                    "pass_parse": 1,
+                    "pass_synth": 1,
+                    "pass_tb": 1
+                  }
+                },
+                {
+                  "model_id": "meta-llama/Llama-3-70b-chat-hf",
+                  "model_label": "meta-llama/Llama-3-70b-chat-hf",
+                  "breakdown": {
+                    "pass_compile": 0.9642857142857143,
+                    "pass_parse": 1,
+                    "pass_synth": 0.9642857142857143,
+                    "pass_tb": 0.9285714285714286
+                  }
+                },
+                {
+                  "model_id": "meta-llama/Llama-3-8b-chat-hf",
+                  "model_label": "meta-llama/Llama-3-8b-chat-hf",
+                  "breakdown": {
+                    "pass_compile": 0.39285714285714285,
+                    "pass_parse": 1,
+                    "pass_synth": 0.39285714285714285,
+                    "pass_tb": 0.39285714285714285
+                  }
+                },
+                {
+                  "model_id": "Qwen/Qwen2.5-Coder-32B-Instruct",
+                  "model_label": "Qwen/Qwen2.5-Coder-32B-Instruct",
+                  "breakdown": {
+                    "pass_compile": 1,
+                    "pass_parse": 1,
+                    "pass_synth": 1,
+                    "pass_tb": 1
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "hls_edit_zero_shot__loop_tile",
+      "metrics": [
+        {
+          "metric_id": "pass_rate",
+          "k_values": [
+            {
+              "k": 1,
+              "runs": [
+                {
+                  "model_id": "deepseek-ai/DeepSeek-V3",
+                  "model_label": "deepseek-ai/DeepSeek-V3",
+                  "breakdown": {
+                    "pass_compile": 1,
+                    "pass_parse": 1,
+                    "pass_synth": 0.6285714285714287,
+                    "pass_tb": 0.9357142857142857
+                  }
+                },
+                {
+                  "model_id": "meta-llama/Llama-3-70b-chat-hf",
+                  "model_label": "meta-llama/Llama-3-70b-chat-hf",
+                  "breakdown": {
+                    "pass_compile": 0.8785714285714287,
+                    "pass_parse": 1,
+                    "pass_synth": 0.5428571428571428,
+                    "pass_tb": 0.6928571428571428
+                  }
+                },
+                {
+                  "model_id": "meta-llama/Llama-3-8b-chat-hf",
+                  "model_label": "meta-llama/Llama-3-8b-chat-hf",
+                  "breakdown": {
+                    "pass_compile": 0.5214285714285715,
+                    "pass_parse": 1,
+                    "pass_synth": 0.34285714285714286,
+                    "pass_tb": 0.36428571428571427
+                  }
+                },
+                {
+                  "model_id": "Qwen/Qwen2.5-Coder-32B-Instruct",
+                  "model_label": "Qwen/Qwen2.5-Coder-32B-Instruct",
+                  "breakdown": {
+                    "pass_compile": 0.9571428571428572,
+                    "pass_parse": 1,
+                    "pass_synth": 0.5714285714285714,
+                    "pass_tb": 0.9571428571428572
+                  }
+                }
+              ]
+            },
+            {
+              "k": 5,
+              "runs": [
+                {
+                  "model_id": "deepseek-ai/DeepSeek-V3",
+                  "model_label": "deepseek-ai/DeepSeek-V3",
+                  "breakdown": {
+                    "pass_compile": 1,
+                    "pass_parse": 1,
+                    "pass_synth": 0.75,
+                    "pass_tb": 1
+                  }
+                },
+                {
+                  "model_id": "meta-llama/Llama-3-70b-chat-hf",
+                  "model_label": "meta-llama/Llama-3-70b-chat-hf",
+                  "breakdown": {
+                    "pass_compile": 0.9285714285714286,
+                    "pass_parse": 1,
+                    "pass_synth": 0.6071428571428571,
+                    "pass_tb": 0.7857142857142857
+                  }
+                },
+                {
+                  "model_id": "meta-llama/Llama-3-8b-chat-hf",
+                  "model_label": "meta-llama/Llama-3-8b-chat-hf",
+                  "breakdown": {
+                    "pass_compile": 0.5357142857142857,
+                    "pass_parse": 1,
+                    "pass_synth": 0.39285714285714285,
+                    "pass_tb": 0.39285714285714285
+                  }
+                },
+                {
+                  "model_id": "Qwen/Qwen2.5-Coder-32B-Instruct",
+                  "model_label": "Qwen/Qwen2.5-Coder-32B-Instruct",
+                  "breakdown": {
+                    "pass_compile": 0.9642857142857143,
+                    "pass_parse": 1,
+                    "pass_synth": 0.6785714285714286,
+                    "pass_tb": 0.9642857142857143
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "hls_gen_zero_shot__main",
+      "metrics": [
+        {
+          "metric_id": "pass_rate",
+          "k_values": [
+            {
+              "k": 1,
+              "runs": [
+                {
+                  "model_id": "deepseek-ai/DeepSeek-V3",
+                  "model_label": "deepseek-ai/DeepSeek-V3",
+                  "breakdown": {
+                    "pass_compile": 0.9411764705882353,
+                    "pass_parse": 1,
+                    "pass_synth": 0.9317647058823529,
+                    "pass_tb": 0.6329411764705882
+                  }
+                },
+                {
+                  "model_id": "meta-llama/Llama-3-70b-chat-hf",
+                  "model_label": "meta-llama/Llama-3-70b-chat-hf",
+                  "breakdown": {
+                    "pass_compile": 0.8494117647058824,
+                    "pass_parse": 0.9858823529411764,
+                    "pass_synth": 0.8211764705882353,
+                    "pass_tb": 0.5364705882352941
+                  }
+                },
+                {
+                  "model_id": "meta-llama/Llama-3-8b-chat-hf",
+                  "model_label": "meta-llama/Llama-3-8b-chat-hf",
+                  "breakdown": {
+                    "pass_compile": 0.7270588235294118,
+                    "pass_parse": 0.9835294117647058,
+                    "pass_synth": 0.7058823529411765,
+                    "pass_tb": 0.4494117647058824
+                  }
+                },
+                {
+                  "model_id": "Qwen/Qwen2.5-Coder-32B-Instruct",
+                  "model_label": "Qwen/Qwen2.5-Coder-32B-Instruct",
+                  "breakdown": {
+                    "pass_compile": 0.9082352941176471,
+                    "pass_parse": 0.9552941176470588,
+                    "pass_synth": 0.8376470588235294,
+                    "pass_tb": 0.5764705882352941
+                  }
+                }
+              ]
+            },
+            {
+              "k": 5,
+              "runs": [
+                {
+                  "model_id": "deepseek-ai/DeepSeek-V3",
+                  "model_label": "deepseek-ai/DeepSeek-V3",
+                  "breakdown": {
+                    "pass_compile": 0.9764705882352941,
+                    "pass_parse": 1,
+                    "pass_synth": 0.9764705882352941,
+                    "pass_tb": 0.6588235294117647
+                  }
+                },
+                {
+                  "model_id": "meta-llama/Llama-3-70b-chat-hf",
+                  "model_label": "meta-llama/Llama-3-70b-chat-hf",
+                  "breakdown": {
+                    "pass_compile": 0.8705882352941177,
+                    "pass_parse": 1,
+                    "pass_synth": 0.8470588235294118,
+                    "pass_tb": 0.5411764705882353
+                  }
+                },
+                {
+                  "model_id": "meta-llama/Llama-3-8b-chat-hf",
+                  "model_label": "meta-llama/Llama-3-8b-chat-hf",
+                  "breakdown": {
+                    "pass_compile": 0.7529411764705882,
+                    "pass_parse": 0.9882352941176471,
+                    "pass_synth": 0.7294117647058823,
+                    "pass_tb": 0.47058823529411764
+                  }
+                },
+                {
+                  "model_id": "Qwen/Qwen2.5-Coder-32B-Instruct",
+                  "model_label": "Qwen/Qwen2.5-Coder-32B-Instruct",
+                  "breakdown": {
+                    "pass_compile": 0.9294117647058824,
+                    "pass_parse": 0.9764705882352941,
+                    "pass_synth": 0.8588235294117647,
+                    "pass_tb": 0.5882352941176471
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "hls_gen_agent_miniswe",
+      "metrics": [
+        {
+          "metric_id": "pass_rate",
+          "k_values": [
+            {
+              "k": 1,
+              "runs": [
+                {
+                  "model_id": "openai/gpt-oss-120b",
+                  "model_label": "openai/gpt-oss-120b",
+                  "breakdown": {
+                    "pass_compile": 0.9647058823529412,
+                    "pass_parse": 0.9752941176470589,
+                    "pass_synth": 0.8952941176470588,
+                    "pass_tb": 0.9470588235294117,
+                    "pass_tb_and_synth": 0.8811764705882353
+                  }
+                },
+                {
+                  "model_id": "openai/gpt-oss-20b",
+                  "model_label": "openai/gpt-oss-20b",
+                  "breakdown": {
+                    "pass_compile": 0.26823529411764707,
+                    "pass_parse": 0.431764705882353,
+                    "pass_synth": 0.28235294117647064,
+                    "pass_tb": 0.21529411764705883,
+                    "pass_tb_and_synth": 0.2
+                  }
+                }
+              ]
+            },
+            {
+              "k": 5,
+              "runs": [
+                {
+                  "model_id": "openai/gpt-oss-120b",
+                  "model_label": "openai/gpt-oss-120b",
+                  "breakdown": {
+                    "pass_compile": 1,
+                    "pass_parse": 1,
+                    "pass_synth": 0.9973856209150326,
+                    "pass_tb": 0.9989729225023344,
+                    "pass_tb_and_synth": 0.9951914098972922
+                  }
+                },
+                {
+                  "model_id": "openai/gpt-oss-20b",
+                  "model_label": "openai/gpt-oss-20b",
+                  "breakdown": {
+                    "pass_compile": 0.7812324929971988,
+                    "pass_parse": 0.9443043884220355,
+                    "pass_synth": 0.7947712418300654,
+                    "pass_tb": 0.6748832866479926,
+                    "pass_tb_and_synth": 0.6402894491129786
+                  }
+                }
+              ]
+            },
+            {
+              "k": 10,
+              "runs": [
+                {
+                  "model_id": "openai/gpt-oss-120b",
+                  "model_label": "openai/gpt-oss-120b",
+                  "breakdown": {
+                    "pass_compile": 1,
+                    "pass_parse": 1,
+                    "pass_synth": 1,
+                    "pass_tb": 1,
+                    "pass_tb_and_synth": 1
+                  }
+                },
+                {
+                  "model_id": "openai/gpt-oss-20b",
+                  "model_label": "openai/gpt-oss-20b",
+                  "breakdown": {
+                    "pass_compile": 0.9529411764705882,
+                    "pass_parse": 1,
+                    "pass_synth": 0.9764705882352941,
+                    "pass_tb": 0.8588235294117647,
+                    "pass_tb_and_synth": 0.8470588235294118
+                  }
+                }
+              ]
+            },
+            {
+              "k": 20,
+              "runs": [
+                {
+                  "model_id": "openai/gpt-oss-120b",
+                  "model_label": "openai/gpt-oss-120b",
+                  "breakdown": {
+                    "pass_compile": 1,
+                    "pass_parse": 1,
+                    "pass_synth": 1,
+                    "pass_tb": 1,
+                    "pass_tb_and_synth": 1
+                  }
+                },
+                {
+                  "model_id": "openai/gpt-oss-20b",
+                  "model_label": "openai/gpt-oss-20b",
+                  "breakdown": {
+                    "pass_compile": 1,
+                    "pass_parse": 1,
+                    "pass_synth": 1,
+                    "pass_tb": 1,
+                    "pass_tb_and_synth": 1
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "hls_gen_agent_pi",
+      "metrics": [
+        {
+          "metric_id": "pass_rate",
+          "k_values": [
+            {
+              "k": 1,
+              "runs": [
+                {
+                  "model_id": "deepseek/deepseek-v4-flash",
+                  "model_label": "deepseek/deepseek-v4-flash",
+                  "breakdown": {
+                    "pass_compile": 1,
+                    "pass_parse": 1,
+                    "pass_synth": 0.9928571428571429,
+                    "pass_tb": 1,
+                    "pass_tb_and_synth": 0.9928571428571429
+                  }
+                }
+              ]
+            },
+            {
+              "k": 10,
+              "runs": [
+                {
+                  "model_id": "deepseek/deepseek-v4-flash",
+                  "model_label": "deepseek/deepseek-v4-flash",
+                  "breakdown": {
+                    "pass_compile": 1,
+                    "pass_parse": 1,
+                    "pass_synth": 1,
+                    "pass_tb": 1,
+                    "pass_tb_and_synth": 1
                   }
                 }
               ]

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 72" role="img" aria-labelledby="title desc">
+  <title id="title">HLS-Eval proposed mark</title>
+  <desc id="desc">An orange circuit path ending in a check mark beside HLS-Eval text.</desc>
+  <rect width="240" height="72" rx="12" fill="#1b1f2a"/>
+  <path d="M20 36h14m0 0V20h15m-15 16v16h15" fill="none" stroke="#d65a31" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="52" cy="20" r="5" fill="#d65a31"/>
+  <circle cx="52" cy="52" r="5" fill="#d65a31"/>
+  <path d="m47 36 8 8 14-17" fill="none" stroke="#f4f0e9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="82" y="45" fill="#f4f0e9" font-family="Arial, sans-serif" font-size="27" font-weight="700">HLS-Eval</text>
+</svg>
