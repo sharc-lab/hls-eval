@@ -89,6 +89,13 @@ function getSelectedResults() {
 
 function renderTable() {
   clearChildren(tableBody);
+  const task = leaderboardData.results.find((entry) => entry.task_id === taskSelect.value);
+  const legacy = task?.legacy_execution;
+  for (const header of tableHeaders) {
+    const key = header.dataset.sortKey;
+    if (key === "pass_tb") header.textContent = legacy ? "Legacy testbench execution" : "Functional pass";
+    if (key === "pass_tb_and_synth") header.textContent = legacy ? "Legacy execution + synth" : "Functional + synth";
+  }
   const results = getSelectedResults();
 
   if (!results.length) {

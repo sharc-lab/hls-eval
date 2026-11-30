@@ -1,0 +1,100 @@
+THIRD-PARTY NOTICES
+
+The project license is GNU AGPLv3 (see LICENSE). Imported designs have the upstream terms listed below. “Unconfirmed” indicates that the terms or their scope still need verification.
+
+Source: c2hlsc (add_round_key, aes, mix_columns, present, quicksort__WIP, shift_rows, sub_bytes)
+License: GPLv3 repository text; input-specific terms pending
+Link: https://github.com/Lucaz97/c2hlsc/blob/72d08b7d17da38b7ba9c828dce48403352be4dc3/LICENSE
+
+Source: c2hlsc (block, cusums, monobit, overlapping, runs)
+License: GPLv3 repository text; input-specific terms pending
+Link: https://github.com/Lucaz97/c2hlsc/blob/72d08b7d17da38b7ba9c828dce48403352be4dc3/LICENSE
+Link: https://www.itl.nist.gov/div898/strd/
+
+Source: c2hlsc (des, sha256__WIP)
+License: GPLv3 repository text; input-specific terms pending
+Link: https://github.com/Lucaz97/c2hlsc/blob/72d08b7d17da38b7ba9c828dce48403352be4dc3/LICENSE
+Link: https://github.com/B-Con/crypto-algorithms
+
+Source: chstone (ADPCM)
+License: SNU/Embree attribution; grant unresolved
+Link: https://github.com/ferrandi/CHStone/blob/557c623/adpcm/adpcm.c
+
+Source: chstone (floating point)
+License: SoftFloat Release 2b custom terms; CHStone additions also need tracing
+Link: https://github.com/ferrandi/CHStone/blob/557c623/dfadd/softfloat.c
+
+Source: chstone (jpeg__YuvToRgb)
+License: Stanford PVRG conditional grant
+Link: https://github.com/ferrandi/CHStone/blob/557c623/jpeg/decode.c
+
+Source: chstone (motion__decode_motion_vector)
+License: MPEG Software Simulation Group notice; redistribution grant unclear
+Link: https://github.com/ferrandi/CHStone/blob/557c623/motion/motion.c
+
+Source: flowgnn
+License: Permission unresolved
+Link: https://github.com/sharc-lab/FlowGNN/tree/56ea0add932daad2e16c08704d91c8a9a7d777ed
+
+Source: gnnbuilder
+License: AGPLv3 text observed
+Link: https://github.com/sharc-lab/gnn-builder/blob/0d642a5cca93c7302fe0df4cda7d2ba1a9f3577a/LICENSE
+
+Source: hls_polybench__fixed__small (both data directories)
+License: Ohio State PolyBench/C terms plus AGPLv3 in HLS adapter repository
+Link: https://web.cs.ucla.edu/~pouchet/software/polybench/
+Link: https://github.com/stefanpie/hls-polybench/blob/bc11c092cee2a14bc59abfc6556af6044574c43a/LICENSE
+
+Source: machsuite (aes_aes)
+License: ISC for AES plus MachSuite notices
+Link: https://github.com/breagen/MachSuite/blob/6236e593012cb86b0d2f08d9fb9ba0411ff989b4/LICENSE
+
+Source: machsuite (remaining designs)
+License: MachSuite BSD-3-Clause
+Link: https://github.com/breagen/MachSuite/blob/6236e593012cb86b0d2f08d9fb9ba0411ff989b4/LICENSE
+
+Source: machsuite (fft_transpose__WIP, md_knn)
+License: BSD-3-Clause with UT-Battelle notice
+Link: https://github.com/breagen/MachSuite/blob/6236e593012cb86b0d2f08d9fb9ba0411ff989b4/LICENSE
+
+Source: polybench
+License: Ohio State PolyBench/C distribution license
+Link: https://web.cs.ucla.edu/~pouchet/software/polybench/
+
+Source: pp4fpga
+License: CC BY 4.0 at upstream root; code scope needs confirmation
+Link: https://github.com/KastnerRG/pp4fpgas/blob/510aa30bec7408be8c6572775bcc8bcf9a355757/LICENSE
+
+Source: rosetta
+License: BSD-3-Clause at upstream root
+Link: https://github.com/cornell-zhang/rosetta/blob/2feed1ce02d871603bf1fc344a65051837ac780f/LICENSE
+
+Source: xls (IDCT, Adler32, prefix sum, and validation candidates)
+License: Apache-2.0 (licensing/Apache-2.0.txt). Copyright The XLS Authors.
+Link: licensing/README.md
+Link: https://github.com/sharc-lab/HLSFactory/tree/2aba8756de8e2fab1d1095b2483cfa695bf3be10/hlsfactory/hls_dataset_sources/xls_upstream
+
+Source: athena_crypto
+License: Source notices point to GPLv3
+Link: https://cryptography.gmu.edu/athena/index.php?id=source_codes
+
+Source: llm4pqc_benchmarks (dilithium_ntt)
+License: Round 3 public-domain/CC0 or Apache-2.0
+Link: https://github.com/pq-crystals/dilithium/blob/3e9b9f1412f6c7435dbeb4e10692ea58f181ee51/LICENSE
+
+Source: llm4pqc_benchmarks (falcon_fft, falcon_ntt, falcon_sampler)
+License: Falcon MIT notice retained
+Link: https://falcon-sign.info/impl/
+
+Source: llm4pqc_benchmarks (kyber_ntt)
+License: Round 3 public-domain/CC0 or Apache-2.0
+Link: https://github.com/pq-crystals/kyber/blob/6449083994ac95e65226171dd87f6149fd49626a/LICENSE
+
+Source: rodinia_clean and rodinia_clean_float
+License: SFU BSD-2-Clause and UVA Rodinia BSD-style terms
+Link: https://github.com/SFU-HiAccel/rodinia-hls/blob/db78e1e4a5dbf1203655a60da0ac8ba2913fb20c/LICENSE
+Link: https://github.com/yuhc/gpu-rodinia/blob/9c10d3ea16ddba2ba057cc3951a9efc4c2cc18a4/LICENSE
+
+Source: stream_hls
+License: MIT in Stream-HLS repo; exported artifacts and vectors need tracing
+Link: https://github.com/UCLA-VAST/Stream-HLS/blob/00c6219a82fc710492f4eb44e4f34836dfb19e08/LICENSE

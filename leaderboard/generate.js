@@ -38,7 +38,9 @@ function parseCsv(source) {
   if (quoted) throw new Error('Unclosed CSV quote');
   if (field || row.length) { row.push(field); rows.push(row); }
   const header = rows.shift();
-  if (header?.join(',') !== 'model_name,metric_name,k,pass_rate') {
+  const columns = header?.join(',');
+  const legacy = 'model_name,metric_name,k,pass_rate';
+  if (columns !== legacy && columns !== legacy + ',verified_designs,eligible_designs') {
     throw new Error('Unexpected pass_rates.csv columns');
   }
   return rows.map((values) => Object.fromEntries(header.map((key, i) => [key, values[i]])));
@@ -53,9 +55,10 @@ function build() {
     const rows = parseCsv(fs.readFileSync(path.join(root, source), 'utf8'));
     const grouped = new Map();
     for (const row of rows) {
-      const rate = Number(row.pass_rate);
+      const current = row.verified_designs !== undefined;
+      const rate = row.pass_rate === "" ? null : Number(row.pass_rate);
       const k = Number(row.k);
-      if (!metricNames.includes(row.metric_name) || !Number.isFinite(rate) || rate < 0 || rate > 1 || !Number.isInteger(k) || k < 1 || !row.model_name) {
+      if (!metricNames.includes(row.metric_name) || (rate === null ? !current : !Number.isFinite(rate) || rate < 0 || rate > 1) || !Number.isInteger(k) || k < 1 || !row.model_name) {
         throw new Error(`Invalid value in ${source}`);
       }
       models.add(row.model_name);
@@ -64,10 +67,19 @@ function build() {
       const result = grouped.get(key);
       if (Object.hasOwn(result.breakdown, row.metric_name)) throw new Error(`Duplicate metric in ${source}`);
       result.breakdown[row.metric_name] = rate;
+      if (current) {
+        const verified = Number(row.verified_designs);
+        const eligible = Number(row.eligible_designs);
+        if (!/^\d+$/.test(row.verified_designs) || !/^\d+$/.test(row.eligible_designs) || verified > eligible) {
+          throw new Error(`Invalid coverage in ${source}`);
+        }
+        (result.coverage ??= {})[row.metric_name] = { verified, eligible };
+      }
     }
     const ks = [...new Set([...grouped.values()].map((row) => row.k))].sort((a, b) => a - b);
     results.push({
       task_id: id,
+      legacy_execution: rows[0]?.verified_designs === undefined,
       metrics: [{ metric_id: 'pass_rate', k_values: ks.map((k) => ({
         k,
         runs: [...grouped.values()].filter((row) => row.k === k).sort((a, b) => a.model_label.localeCompare(b.model_label)).map(({ k: unused, ...row }) => row),

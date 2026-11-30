@@ -68,8 +68,8 @@ experiment script. Run the relevant tests before launching a full study.
 
 ## Licensing
 
-See [LICENSING.md](LICENSING.md) for the project license and the current
-design attribution status. The branding mark above is a proposal for
+See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES) for
+benchmark sources and licenses. The branding mark above is a proposal for
 [issue #4](https://github.com/sharc-lab/hls-eval/issues/4), pending maintainer
 review.
 

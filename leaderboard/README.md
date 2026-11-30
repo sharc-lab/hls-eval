@@ -26,3 +26,6 @@ The source CSVs contain aggregate rates, not individual run records. The site
 therefore shows the saved rates and their source paths but cannot verify the
 underlying sample counts or refresh results. New model results require an
 actual evaluation, analysis, and review before regeneration.
+
+Legacy testbench columns record successful execution. Current summaries carry
+functional verdicts and design coverage counts. Blank current rates display as unavailable.

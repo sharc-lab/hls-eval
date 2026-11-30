@@ -82,6 +82,7 @@
   "results": [
     {
       "task_id": "hls_edit_zero_shot__fpx",
+      "legacy_execution": true,
       "metrics": [
         {
           "metric_id": "pass_rate",
@@ -182,6 +183,7 @@
     },
     {
       "task_id": "hls_edit_zero_shot__dataflow",
+      "legacy_execution": true,
       "metrics": [
         {
           "metric_id": "pass_rate",
@@ -282,6 +284,7 @@
     },
     {
       "task_id": "hls_edit_zero_shot__label",
+      "legacy_execution": true,
       "metrics": [
         {
           "metric_id": "pass_rate",
@@ -382,6 +385,7 @@
     },
     {
       "task_id": "hls_edit_zero_shot__loop_tile",
+      "legacy_execution": true,
       "metrics": [
         {
           "metric_id": "pass_rate",
@@ -482,6 +486,7 @@
     },
     {
       "task_id": "hls_gen_zero_shot__main",
+      "legacy_execution": true,
       "metrics": [
         {
           "metric_id": "pass_rate",
@@ -582,6 +587,7 @@
     },
     {
       "task_id": "hls_gen_agent_miniswe",
+      "legacy_execution": true,
       "metrics": [
         {
           "metric_id": "pass_rate",
@@ -700,6 +706,7 @@
     },
     {
       "task_id": "hls_gen_agent_pi",
+      "legacy_execution": true,
       "metrics": [
         {
           "metric_id": "pass_rate",
