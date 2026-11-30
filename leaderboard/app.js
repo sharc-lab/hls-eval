@@ -5,6 +5,7 @@ const metricSelect = document.getElementById("metric-select");
 const kSelect = document.getElementById("k-select");
 const tableBody = document.querySelector("#leaderboard-table tbody");
 const emptyState = document.getElementById("empty-state");
+const dataStatus = document.getElementById("data-status");
 
 const lastUpdated = document.getElementById("last-updated");
 const taskCount = document.getElementById("task-count");
@@ -44,9 +45,22 @@ function populateFilters() {
   leaderboardData.metrics.forEach((metric) => {
     metricSelect.appendChild(createOption(metric.id, metric.label));
   });
+  updateKOptions();
+}
+
+function updateKOptions() {
+  const previous = kSelect.value;
+  clearChildren(kSelect);
+  const task = leaderboardData.results.find((entry) => entry.task_id === taskSelect.value);
+  const metric = task?.metrics.find((entry) => entry.metric_id === metricSelect.value);
+  for (const entry of metric?.k_values || []) {
+    kSelect.appendChild(createOption(String(entry.k), `pass@${entry.k}`));
+  }
+  if ([...kSelect.options].some((option) => option.value === previous)) kSelect.value = previous;
 }
 
 function updateMeta() {
+  dataStatus.textContent = leaderboardData.source?.note || "";
   if (lastUpdated) {
     lastUpdated.textContent = leaderboardData.generated_at || "—";
   }
@@ -92,29 +106,32 @@ function renderTable() {
       return a.model_label.localeCompare(b.model_label) * dir;
     }
 
-    const aVal = a.breakdown[key] ?? 0;
-    const bVal = b.breakdown[key] ?? 0;
+    const aVal = a.breakdown[key];
+    const bVal = b.breakdown[key];
+    if (aVal == null) return bVal == null ? a.model_label.localeCompare(b.model_label) : 1;
+    if (bVal == null) return -1;
     if (aVal === bVal) {
       return a.model_label.localeCompare(b.model_label);
     }
     return (aVal - bVal) * dir;
   });
 
-  sorted.forEach((row, index) => {
+  sorted.forEach((row) => {
     const tr = document.createElement("tr");
-    tr.innerHTML = `
-      <td>${row.model_label}</td>
-      <td>${formatPercent(row.breakdown.pass_parse)}</td>
-      <td>${formatPercent(row.breakdown.pass_compile)}</td>
-      <td>${formatPercent(row.breakdown.pass_tb)}</td>
-      <td>${formatPercent(row.breakdown.pass_synth)}</td>
-    `;
+    for (const value of [row.model_label, ...["pass_parse", "pass_compile", "pass_tb", "pass_synth", "pass_tb_and_synth"].map((key) => formatPercent(row.breakdown[key]))]) {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      tr.appendChild(cell);
+    }
     tableBody.appendChild(tr);
   });
 }
 
 function attachListeners() {
-  [taskSelect, metricSelect, kSelect].forEach((select) => {
+  [taskSelect, metricSelect].forEach((select) => {
+    select.addEventListener("change", () => { updateKOptions(); renderTable(); });
+  });
+  [kSelect].forEach((select) => {
     select.addEventListener("change", renderTable);
   });
 

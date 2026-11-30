@@ -8,8 +8,10 @@
   </head>
   <body>
     <header class="hero">
+      <img class="brand-mark" src="../assets/hls-eval-mark.svg" alt="HLS-Eval proposed mark" width="240" height="72" />
       <h1>HLS-Eval Leaderboard</h1>
       <p class="subhead">Benchmark results across tasks and models.</p>
+      <p id="data-status" class="data-status"></p>
     </header>
 
     <main class="layout">
@@ -24,10 +26,7 @@
         </div>
         <div class="control">
           <label for="k-select">k</label>
-          <select id="k-select">
-            <option value="1">pass@1</option>
-            <option value="5">pass@5</option>
-          </select>
+          <select id="k-select"></select>
         </div>
       </section>
 
@@ -40,6 +39,7 @@
               <th data-sort-key="pass_compile">Can Compile</th>
               <th data-sort-key="pass_tb">Can Pass TB</th>
               <th data-sort-key="pass_synth">Can Synth</th>
+              <th data-sort-key="pass_tb_and_synth">Pass TB and Synth</th>
             </tr>
           </thead>
           <tbody></tbody>
@@ -51,7 +51,7 @@
     </main>
 
     <footer class="footer">
-      <p>Static site reads JSON files from <code>leaderboard/data</code>.</p>
+      <p>Scores come from archived experiment summaries. See <a href="README.md">data and reproduction notes</a>.</p>
     </footer>
 
     <script src="app.js"></script>

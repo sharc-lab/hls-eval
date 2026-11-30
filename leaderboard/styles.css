@@ -24,6 +24,8 @@ body {
   padding: 3.5rem 6vw 2.5rem;
 }
 
+.brand-mark { display: block; width: 180px; height: auto; margin-bottom: 1.2rem; }
+
 h1 {
   font-size: clamp(2.4rem, 5vw, 3.8rem);
   margin: 0 0 0.6rem;
@@ -34,6 +36,8 @@ h1 {
   margin: 0;
   font-size: 1.05rem;
 }
+
+.data-status { color: var(--muted); margin: 1rem 0 0; max-width: 65rem; }
 
 
 .layout {
@@ -74,7 +78,7 @@ select {
   background: var(--card);
   border: 1px solid var(--border);
   padding: 1rem 1.2rem 1.5rem;
-  overflow-x: hidden;
+  overflow-x: auto;
 }
 
 #leaderboard-table {
