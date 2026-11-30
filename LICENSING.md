@@ -18,9 +18,10 @@ HLSFactory source commit, path, and SHA-256 of the imported file:
 | Adler32 | `hls_eval_data/xls/adler32/adler32.x` | `hls_eval_data/xls/adler32/PROVENANCE.json` |
 | Prefix sum | `hls_eval_data/xls/prefix_sum/prefix_sum.x` | `hls_eval_data/xls/prefix_sum/README.md` |
 
-Apache License 2.0 is available at
-<https://www.apache.org/licenses/LICENSE-2.0>. Keep the original source
-headers when copying or modifying these designs.
+The [Apache License 2.0 text](licensing/Apache-2.0.txt) is included in this
+repository. Keep the original source headers when copying or modifying these
+designs. The [XLS attribution record](licensing/README.md) links each pinned
+source and records its Git-blob checksum.
 
 ## Attribution work still needed
 
