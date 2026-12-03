@@ -7,6 +7,7 @@
 - Verification: from the focused worktree in WSL, `python3 -m unittest discover -s tests -p test_eval_xls_gepa.py -v` ran 15 tests: 14 passed, one optional GEPA adapter test skipped because GEPA is unavailable in WSL. No XLS build or model call was made for this fix.
 - Docker check: `docker.exe ps --format '{{.Names}} {{.Status}}'` using the CLI path in `AGENTS.md` failed with `open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.` The existing containers and caches were untouched. The live candidate-validity study remains blocked until Docker Desktop is running.
 - Next: run the same focused suite in `xls-gepa-work`, then a short Ollama health/generation probe before any capped model study. Keep those study records on the research branch, outside this fix PR.
+- The fix commit `8b94826` was pushed to `origin/charith/xls-gepa-candidate-validation-fix`. Opening the PR is blocked: the GitHub connector returned HTTP 403 (`Resource not accessible by integration`), and automatic browser review rejected access to an unrelated open Chrome tab. Direct PR comparison: https://github.com/sharc-lab/hls-eval/compare/main...charith/xls-gepa-candidate-validation-fix?expand=1 . No PR has been opened or merged.
 
 Updated 2026-11-26. Destination: `sharc-lab/hls-eval`. HLSFactory supplies pinned DSLX designs only.
 
