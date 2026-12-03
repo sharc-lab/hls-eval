@@ -1,0 +1,27 @@
+{
+  "prompt": "For XLS DSLX IDCT, rewrite the line let x8 = W7 * (x4 + x5); using distributivity while preserving s32 semantics. Return only compact JSON with old and new keys. Each value must be a complete DSLX line; old must exactly match the given line.",
+  "settings": {
+    "model": "qwen2.5-coder:3b",
+    "stream": false,
+    "options": {
+      "num_predict": 64,
+      "temperature": 0
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "For XLS DSLX IDCT, rewrite the line let x8 = W7 * (x4 + x5); using distributivity while preserving s32 semantics. Return only compact JSON with old and new keys. Each value must be a complete DSLX line; old must exactly match the given line."
+      }
+    ]
+  },
+  "request_timeout_seconds": 30,
+  "source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+  "response": "```json\n{\n  \"old\": \"let x8 = W7 * (x4 + x5);\",\n  \"new\": \"let x8 = W7 * x4 + W7 * x5;\"\n}\n```",
+  "done_reason": "stop",
+  "usage": {
+    "prompt_eval_count": 93,
+    "eval_count": 48,
+    "total_duration": 8534776882
+  },
+  "elapsed_seconds": 8.552276116999991
+}
