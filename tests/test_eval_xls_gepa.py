@@ -63,19 +63,41 @@ class XLSGepaEvaluatorTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.tmp_path = Path(self.temp.name)
 
-    def test_original_and_candidate_use_same_protected_testbench(self):
+    def test_candidate_supplied_tests_are_rejected_without_replacing_original_tests(self):
         evaluator = make_evaluator(self.tmp_path)
         baseline = evaluator.evaluate()
-        candidate = ORIGINAL.replace("s32:1;", "s32:1;\n// rewritten", 1) + (
+        clean = evaluator.evaluate(evaluator.editable_implementation)
+        candidate = evaluator.editable_implementation + (
             "\n#[test]\nfn candidate_test() { assert_eq(s32:0, s32:0); }\n")
         result = evaluator.evaluate(candidate)
         self.assertEqual(baseline["correctness_status"], "passed_testbench")
+        self.assertEqual(clean["correctness_status"], "passed_testbench")
+        self.assertNotEqual(result["source_sha256"], clean["source_sha256"])
+        self.assertEqual(result["correctness_status"], "rejected")
+        self.assertIn("contains test functions", result["feedback"])
+        self.assertEqual(result["formal_status"], "not_run")
+        self.assertEqual(result["score"], 0)
+        protected = (self.tmp_path / "work" / "candidates" /
+                     result["source_sha256"] / "protected_tests.x").read_text()
+        self.assertIn("fn original_test()", protected)
+        self.assertNotIn("fn candidate_test()", protected)
+        config = json.loads((self.tmp_path / "work/gepa_config.json").read_text())
+        self.assertEqual(config["test_count"], 1)
+
+    def test_formal_timeout_is_inconclusive_not_proof(self):
+        evaluator = make_evaluator(self.tmp_path)
+        baseline = evaluator.evaluate()
+        result = evaluator.evaluate(evaluator.editable_implementation + "\n// rewrite\n")
         self.assertEqual(result["correctness_status"], "passed_testbench")
         self.assertEqual(result["formal_status"], "inconclusive_timeout")
         self.assertEqual(result["score"], baseline["score"])
-        self.assertEqual(result["score"], 1 / 41)
-        config = json.loads((self.tmp_path / "work/gepa_config.json").read_text())
-        self.assertEqual(config["test_count"], 1)
+
+    def test_malformed_candidate_test_is_rejected(self):
+        evaluator = make_evaluator(self.tmp_path)
+        result = evaluator.evaluate(evaluator.editable_implementation +
+                                    "\n#[test]\nfn broken() {\n")
+        self.assertEqual(result["correctness_status"], "rejected")
+        self.assertIn("Unclosed DSLX test", result["feedback"])
 
     def test_pinned_import_is_available_without_being_model_editable(self):
         source = self.tmp_path / "with_import.x"
@@ -90,11 +112,20 @@ class XLSGepaEvaluatorTests(unittest.TestCase):
         self.assertIn("import std;", protected)
         self.assertIn("fn original_test()", protected)
 
+    def test_candidate_cannot_supply_import(self):
+        evaluator = make_evaluator(self.tmp_path)
+        result = evaluator.evaluate("import std;\n" + evaluator.editable_implementation)
+        self.assertEqual(result["correctness_status"], "rejected")
+        self.assertIn("imports", result["feedback"])
+        self.assertEqual(result["score"], 0)
+
     def test_failing_candidate_receives_zero_score(self):
         evaluator = make_evaluator(self.tmp_path)
-        result = evaluator.evaluate(ORIGINAL.replace("s32:1;", "s32:999;", 1))
+        result = evaluator.evaluate(evaluator.editable_implementation.replace(
+            "s32:1;", "s32:999;", 1))
         self.assertEqual(result["correctness_status"], "rejected")
         self.assertFalse(result["testbench_passed"])
+        self.assertIn("protected test failed", result["feedback"])
         self.assertEqual(result["score"], 0)
 
     def test_formal_counterexample_rejects_candidate(self):
@@ -108,7 +139,7 @@ class XLSGepaEvaluatorTests(unittest.TestCase):
             return original_run(command, directory, label, timeout, required)
 
         evaluator._run = with_counterexample
-        result = evaluator.evaluate(ORIGINAL + "\n// changed implementation\n")
+        result = evaluator.evaluate(evaluator.editable_implementation + "\n// changed implementation\n")
         self.assertTrue(result["testbench_passed"])
         self.assertEqual(result["formal_status"], "proven_not_equivalent")
         self.assertEqual(result["correctness_status"], "rejected")
@@ -116,7 +147,8 @@ class XLSGepaEvaluatorTests(unittest.TestCase):
 
     def test_top_signature_change_is_rejected(self):
         evaluator = make_evaluator(self.tmp_path)
-        result = evaluator.evaluate(ORIGINAL.replace("f: s32[1]", "f: u32[1]", 1))
+        result = evaluator.evaluate(evaluator.editable_implementation.replace(
+            "f: s32[1]", "f: u32[1]", 1))
         self.assertEqual(result["correctness_status"], "rejected")
         self.assertIn("top signature", result["feedback"])
         self.assertEqual(result["score"], 0)
@@ -204,7 +236,8 @@ class XLSGepaEvaluatorTests(unittest.TestCase):
 
         def reflect(prompt):
             responses.append(prompt)
-            return "```dslx\n" + ORIGINAL.replace("s32:1;", "s32:1; // same value", 1) + "\n```"
+            return ("```dslx\n" + evaluator.editable_implementation.replace(
+                "s32:1;", "s32:1; // same value", 1) + "\n```")
 
         summary = evaluator.run_gepa(reflect)
         self.assertEqual(len(responses), 1)

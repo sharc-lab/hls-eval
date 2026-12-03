@@ -1,5 +1,12 @@
 # XLS/GEPA project status
 
+## Candidate validation fix (2026-12-02)
+
+- PRs #12 and #13 are merged. This focused branch starts at `origin/main` `abb96f8` and changes only the XLS candidate gate, its regression tests, and this status note. The separate candidate-validity research checkout and generated records are preserved.
+- Candidate-supplied `#[test]` functions are rejected before scoring and use a distinct cache key from the same clean implementation. Regression tests cover a cached clean candidate followed by a supplied test, a malformed test, a supplied import, protected-test failure, and an inconclusive formal timeout.
+- Verification: the focused worktree's WSL run had 14 passed and one optional GEPA adapter test skipped. After Docker Desktop started, the evaluator and tests were synced into the preserved `xls-gepa-work` container; `PYTHONPATH=/workspace/vendor/gepa/src python3 -m unittest tests.test_eval_xls_gepa -q` passed all 16 tests. No XLS rebuild was needed.
+- This focused fix is open as [draft PR #16](https://github.com/sharc-lab/hls-eval/pull/16). The separate short, capped model-probe evidence is in [draft PR #15](https://github.com/sharc-lab/hls-eval/pull/15); it is not part of this fix. Neither PR is merged.
+
 Updated 2026-11-26. Destination: `sharc-lab/hls-eval`. HLSFactory supplies pinned DSLX designs only.
 
 ## Third design: prefix sum

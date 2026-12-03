@@ -216,10 +216,12 @@ class XLSGepaEvaluator:
         assert candidate is not None
         split_error = None
         try:
-            implementation, _, _ = _split_tests(candidate)
+            implementation, _, candidate_test_count = _split_tests(candidate)
         except ValueError as error:
-            implementation, split_error = candidate, str(error)
-        source_hash = _sha256(implementation)
+            implementation, split_error, candidate_test_count = candidate, str(error), 0
+        # A supplied test must not reuse a cached result for its clean implementation.
+        source_hash = _sha256(candidate if not is_baseline and candidate_test_count
+                              else implementation)
         directory = self.work_dir / ("baseline" if is_baseline else f"candidates/{source_hash}")
         directory.mkdir(parents=True, exist_ok=True)
         result_file = directory / "result.json"
@@ -246,6 +248,8 @@ class XLSGepaEvaluator:
             if split_error:
                 raise RuntimeError(split_error)
             # Candidate-supplied tests and imports are never trusted as the oracle.
+            if not is_baseline and candidate_test_count:
+                raise RuntimeError("Candidate implementation contains test functions")
             if not is_baseline and re.search(r"#\[|\b(import|proc)\b", implementation):
                 raise RuntimeError("Candidate implementation contains attributes, imports, or procs")
             if _dslx_signature(implementation, self.config.top) != self.top_signature:
