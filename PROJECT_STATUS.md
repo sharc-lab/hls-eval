@@ -4,10 +4,8 @@
 
 - PRs #12 and #13 are merged. This focused branch starts at `origin/main` `abb96f8` and changes only the XLS candidate gate, its regression tests, and this status note. The separate candidate-validity research checkout and generated records are preserved.
 - Candidate-supplied `#[test]` functions are rejected before scoring and use a distinct cache key from the same clean implementation. Regression tests cover a cached clean candidate followed by a supplied test, a malformed test, a supplied import, protected-test failure, and an inconclusive formal timeout.
-- Verification: from the focused worktree in WSL, `python3 -m unittest discover -s tests -p test_eval_xls_gepa.py -v` ran 15 tests: 14 passed, one optional GEPA adapter test skipped because GEPA is unavailable in WSL. No XLS build or model call was made for this fix.
-- Docker check: `docker.exe ps --format '{{.Names}} {{.Status}}'` using the CLI path in `AGENTS.md` failed with `open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.` The existing containers and caches were untouched. The live candidate-validity study remains blocked until Docker Desktop is running.
-- Next: run the same focused suite in `xls-gepa-work`, then a short Ollama health/generation probe before any capped model study. Keep those study records on the research branch, outside this fix PR.
-- The fix commit `8b94826` was pushed to `origin/charith/xls-gepa-candidate-validation-fix`. Opening the PR is blocked: the GitHub connector returned HTTP 403 (`Resource not accessible by integration`), and automatic browser review rejected access to an unrelated open Chrome tab. Direct PR comparison: https://github.com/sharc-lab/hls-eval/compare/main...charith/xls-gepa-candidate-validation-fix?expand=1 . No PR has been opened or merged.
+- Verification: the focused worktree's WSL run had 14 passed and one optional GEPA adapter test skipped. After Docker Desktop started, the evaluator and tests were synced into the preserved `xls-gepa-work` container; `PYTHONPATH=/workspace/vendor/gepa/src python3 -m unittest tests.test_eval_xls_gepa -q` passed all 16 tests. No XLS rebuild was needed.
+- This focused fix is open as [draft PR #16](https://github.com/sharc-lab/hls-eval/pull/16). The separate short, capped model-probe evidence is in [draft PR #15](https://github.com/sharc-lab/hls-eval/pull/15); it is not part of this fix. Neither PR is merged.
 
 Updated 2026-11-26. Destination: `sharc-lab/hls-eval`. HLSFactory supplies pinned DSLX designs only.
 
