@@ -1,0 +1,148 @@
+{
+  "kind": "guided GEPA patch search",
+  "seed_patch": "  let y8 = W7 * (y4 + y5) + s32:4;\n  let y4 = (y8 + w1mw7 * y4) >> u32:3;\n  let y5 = (y8 - w1pw7 * y5) >> u32:3;",
+  "source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+  "model_call_cap": 1,
+  "prompt_template": "Shorten the hardware arithmetic critical path of this DSLX block. Return equivalent local let statements in triple backticks. Preserve signed 32-bit wraparound, rounding and shifts. Outputs are y4 and y5. W1 and W7 are constants; w1mw7 = W1 - W7 and w1pw7 = W1 + W7. Each let shadows the previous binding only after its right-hand side has been evaluated.\n\n<curr_param>\n\n<side_info>\n",
+  "best_patch": "  let y8 = W7 * (y4 + y5) + s32:4;\n  let y4 = (y8 + w1mw7 * y4) >> u32:3;\n  let y5 = (y8 - w1pw7 * y5) >> u32:3;",
+  "best_score": 0.024390243902439025,
+  "gepa_result": {
+    "candidates": [
+      {
+        "patch": "  let y8 = W7 * (y4 + y5) + s32:4;\n  let y4 = (y8 + w1mw7 * y4) >> u32:3;\n  let y5 = (y8 - w1pw7 * y5) >> u32:3;"
+      }
+    ],
+    "parents": [
+      [
+        null
+      ]
+    ],
+    "val_aggregate_scores": [
+      0.024390243902439025
+    ],
+    "val_subscores": [
+      {
+        "0": 0.024390243902439025
+      }
+    ],
+    "best_outputs_valset": {
+      "0": [
+        [
+          0,
+          {
+            "source_sha256": "97ec82ce92ca589e284833b050f917b8cdc5c0fe77e93cd2a1336aa9aad3a603",
+            "original_source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+            "correctness_status": "passed_testbench",
+            "testbench_passed": true,
+            "formal_status": "not_run",
+            "metrics": {
+              "critical_path_unit_delay": 40,
+              "optimized_ir_node_count": 1883,
+              "optimized_ir_operation_counts": {
+                "add": 296,
+                "array": 1,
+                "array_index": 64,
+                "bit_slice": 592,
+                "concat": 184,
+                "literal": 82,
+                "sign_ext": 264,
+                "sub": 224,
+                "umul": 176
+              },
+              "secondary_critical_path_estimate_ps": 8488
+            },
+            "score": 0.024390243902439025,
+            "is_baseline": true,
+            "ir_signature": "(f:bits[32][64])->bits[32][64]",
+            "feedback": "Passed 5 protected DSLX tests and fixed XLS codegen. Formal: not_run. Unit-model path: 40.",
+            "elapsed_seconds": 0.4669762430000901
+          }
+        ]
+      ]
+    },
+    "per_val_instance_best_candidates": {
+      "0": [
+        0
+      ]
+    },
+    "val_aggregate_subscores": null,
+    "per_objective_best_candidates": null,
+    "objective_pareto_front": null,
+    "discovery_eval_counts": [
+      0
+    ],
+    "total_metric_calls": 3,
+    "num_full_val_evals": 1,
+    "run_dir": "/tmp/idct-stage1-transfer-01/gepa",
+    "seed": 20261202,
+    "_str_candidate_key": null,
+    "best_idx": 0,
+    "validation_schema_version": 2
+  },
+  "model_calls": 1,
+  "reflection_calls": 1,
+  "candidates": {
+    "191ccf1d1b500c99b6ee026959751a86671d6006e6f6f951fc32fd38ccbf5bb4": {
+      "patch": "  let y8 = W7 * (y4 + y5) + s32:4;\n  let y4 = (y8 + w1mw7 * y4) >> u32:3;\n  let y5 = (y8 - w1pw7 * y5) >> u32:3;",
+      "result": {
+        "source_sha256": "97ec82ce92ca589e284833b050f917b8cdc5c0fe77e93cd2a1336aa9aad3a603",
+        "original_source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+        "correctness_status": "passed_testbench",
+        "testbench_passed": true,
+        "formal_status": "not_run",
+        "metrics": {
+          "critical_path_unit_delay": 40,
+          "optimized_ir_node_count": 1883,
+          "optimized_ir_operation_counts": {
+            "add": 296,
+            "array": 1,
+            "array_index": 64,
+            "bit_slice": 592,
+            "concat": 184,
+            "literal": 82,
+            "sign_ext": 264,
+            "sub": 224,
+            "umul": 176
+          },
+          "secondary_critical_path_estimate_ps": 8488
+        },
+        "score": 0.024390243902439025,
+        "is_baseline": true,
+        "ir_signature": "(f:bits[32][64])->bits[32][64]",
+        "feedback": "Passed 5 protected DSLX tests and fixed XLS codegen. Formal: not_run. Unit-model path: 40.",
+        "elapsed_seconds": 0.4669762430000901
+      }
+    },
+    "daa461f7047bc5b27b0c0e253a754c6be3f8441d2521eb82dffe5a475fab3e16": {
+      "patch": "let y8 = W7 * (y4 + y5) + s32:4;\nlet y4 = (y8 + w1mw7 * y4) >> u32:3;\nlet y5 = (y8 - w1pw7 * y5) >> u32:3;",
+      "result": {
+        "source_sha256": "a9d1af2067d39aa063826a3d0e2d51a097bd86f603b2eadde160aa995c56af83",
+        "original_source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+        "correctness_status": "passed_testbench",
+        "testbench_passed": true,
+        "formal_status": "proven_equivalent",
+        "metrics": {
+          "critical_path_unit_delay": 40,
+          "optimized_ir_node_count": 1883,
+          "optimized_ir_operation_counts": {
+            "add": 296,
+            "array": 1,
+            "array_index": 64,
+            "bit_slice": 592,
+            "concat": 184,
+            "literal": 82,
+            "sign_ext": 264,
+            "sub": 224,
+            "umul": 176
+          },
+          "secondary_critical_path_estimate_ps": 8488
+        },
+        "score": 0.024390243902439025,
+        "is_baseline": false,
+        "ir_signature": "(f:bits[32][64])->bits[32][64]",
+        "feedback": "Passed 5 protected DSLX tests and fixed XLS codegen. Formal: proven_equivalent. Unit-model path: 40.",
+        "elapsed_seconds": 0.7546594670000104
+      }
+    }
+  }
+}

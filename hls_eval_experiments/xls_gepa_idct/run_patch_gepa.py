@@ -37,7 +37,14 @@ Evaluation feedback:
 """
 
 
-def valid_patch(patch: str) -> bool:
+COLUMN_STAGE1 = (
+    "  let y8 = W7 * (y4 + y5) + s32:4;\n"
+    "  let y4 = (y8 + w1mw7 * y4) >> u32:3;\n"
+    "  let y5 = (y8 - w1pw7 * y5) >> u32:3;"
+)
+
+
+def valid_patch(patch: str, outputs=("y2", "y4")) -> bool:
     """A patch can contain only a few local statements, never a new test or top."""
     lines = [line.strip() for line in patch.strip().splitlines() if line.strip()]
     return (
@@ -45,8 +52,8 @@ def valid_patch(patch: str) -> bool:
         and len(patch) <= 900
         and all(re.fullmatch(r"let [A-Za-z_][A-Za-z_0-9]* = [^;{}#]+;", line)
                 for line in lines)
-        and sum(line.startswith("let y2 = ") for line in lines) == 1
-        and sum(line.startswith("let y4 = ") for line in lines) == 1
+        and all(sum(line.startswith(f"let {name} = ") for line in lines) == 1
+                for name in outputs)
         and not re.search(r"\b(import|proc|fn|test|fail)\b", patch)
     )
 
@@ -54,23 +61,25 @@ def valid_patch(patch: str) -> bool:
 class PatchAdapter:
     propose_new_texts = None
 
-    def __init__(self, evaluator: XLSGepaEvaluator, output_dir: Path):
+    def __init__(self, evaluator: XLSGepaEvaluator, output_dir: Path, block=OLD_BLOCK):
         self.evaluator = evaluator
         self.output_dir = output_dir
         self.original = evaluator.editable_implementation
-        if self.original.count(OLD_BLOCK) != 1:
+        self.block = block
+        self.outputs = ("y4", "y5") if block == COLUMN_STAGE1 else ("y2", "y4")
+        if self.original.count(block) != 1:
             raise ValueError("Pinned IDCT does not contain exactly one target block")
         self.seen = {}
 
     def evaluate(self, batch, candidate, capture_traces=False):
         patch = candidate["patch"]
-        if patch == OLD_BLOCK:
+        if patch == self.block:
             result = self.evaluator.evaluate()
-        elif not valid_patch(patch):
+        elif not valid_patch(patch, self.outputs):
             result = {"correctness_status": "rejected", "formal_status": "not_run",
                       "score": 0.0, "metrics": {}, "feedback": "Invalid bounded DSLX patch"}
         else:
-            implementation = self.original.replace(OLD_BLOCK, patch, 1)
+            implementation = self.original.replace(self.block, patch, 1)
             result = self.evaluator.evaluate(implementation)
             digest = hashlib.sha256(implementation.encode()).hexdigest()
             (self.output_dir / f"candidate-{digest}.x").write_text(implementation)
@@ -83,7 +92,7 @@ class PatchAdapter:
             trajectories=outputs if capture_traces else None)
 
     def make_reflective_dataset(self, candidate, eval_batch, components_to_update):
-        return {"patch": [{"Inputs": "Only the two R2 column statements; all other DSLX is fixed",
+        return {"patch": [{"Inputs": "Only the supplied column block is editable",
                            "Generated Outputs": {"score": record["score"],
                                                  "metrics": record.get("metrics", {})},
                            "Feedback": record["feedback"]}
@@ -161,7 +170,11 @@ def main():
     parser.add_argument("--replay-response-file", type=Path,
                         help="Use a saved manual response without any Ollama request")
     parser.add_argument("--prompt-file", type=Path, help="Use a saved GEPA reflection prompt")
+    parser.add_argument("--block", choices=("r2", "column-stage1"), default="r2")
     args = parser.parse_args()
+    if args.block == "column-stage1" and not args.prompt_file:
+        parser.error("column-stage1 requires a block-specific --prompt-file")
+    block = OLD_BLOCK if args.block == "r2" else COLUMN_STAGE1
     prompt_template = args.prompt_file.read_text() if args.prompt_file else PROMPT
     if not 1 <= args.max_model_calls <= 2:
         parser.error("max-model-calls must be 1 or 2")
@@ -169,19 +182,19 @@ def main():
     evaluator = XLSGepaEvaluator(
         args.source, args.xls_root, args.output_dir / "evaluation",
         XLSGepaConfig(top="idct", max_model_calls=args.max_model_calls))
-    adapter = PatchAdapter(evaluator, args.output_dir)
+    adapter = PatchAdapter(evaluator, args.output_dir, block)
     model = (ReplayResponse(args.output_dir, args.replay_response_file,
                             args.max_model_calls) if args.replay_response_file
              else BoundedOllama(args.output_dir, args.ollama_url,
                                 args.max_model_calls))
     summary = {"kind": ("manual replay control" if args.replay_response_file
-                        else "guided GEPA patch search"), "seed_patch": OLD_BLOCK,
+                        else "guided GEPA patch search"), "seed_patch": block,
                "source_sha256": evaluator.source_hash, "model_call_cap": args.max_model_calls,
                "prompt_template": prompt_template}
     (args.output_dir / "config.json").write_text(json.dumps(summary, indent=2) + "\n")
     try:
         result = gepa.optimize(
-            seed_candidate={"patch": OLD_BLOCK}, trainset=[{"design": evaluator.source_hash}],
+            seed_candidate={"patch": block}, trainset=[{"design": evaluator.source_hash}],
             valset=[{"design": evaluator.source_hash}], adapter=adapter,
             reflection_lm=model, reflection_prompt_template=prompt_template,
             reflection_minibatch_size=1, max_metric_calls=8,

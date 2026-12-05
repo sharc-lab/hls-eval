@@ -69,3 +69,7 @@ The control's saved `manual_replay/summary.json` and
 To reproduce the control, append
 `--replay-response-file hls_eval_experiments/xls_gepa_idct/patch_gepa_results/manual-control-response.txt`
 to the command above and choose another fresh output directory.
+
+## Transfer trial on the first column stage
+
+With --block column-stage1 and --prompt-file pointing to stage1_prompt.txt, one call received the timing objective and constant definitions. The response reproduced the original arithmetic with different indentation. Five protected tests passed and formal equivalence was proven. The unit path remained 40 and score remained 0.0243902439. The source block and prompt both changed relative to the successful R2 run. This single trial cannot isolate their individual effects. See stage1/ for the exact request and results.
