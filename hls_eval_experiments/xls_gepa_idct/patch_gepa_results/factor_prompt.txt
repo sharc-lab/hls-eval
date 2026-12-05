@@ -1,0 +1,5 @@
+Rewrite the following code using two shared temporary products. Compute R2 times y4 and R2 times y5 separately. Use their sum for the first output and their difference for the second output. Preserve rounding and shifts. Return only the replacement DSLX let statements in triple backticks.
+
+<curr_param>
+
+<side_info>

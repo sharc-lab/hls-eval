@@ -160,7 +160,9 @@ def main():
     parser.add_argument("--max-model-calls", type=int, default=2)
     parser.add_argument("--replay-response-file", type=Path,
                         help="Use a saved manual response without any Ollama request")
+    parser.add_argument("--prompt-file", type=Path, help="Use a saved GEPA reflection prompt")
     args = parser.parse_args()
+    prompt_template = args.prompt_file.read_text() if args.prompt_file else PROMPT
     if not 1 <= args.max_model_calls <= 2:
         parser.error("max-model-calls must be 1 or 2")
     args.output_dir.mkdir(parents=True, exist_ok=False)
@@ -175,13 +177,13 @@ def main():
     summary = {"kind": ("manual replay control" if args.replay_response_file
                         else "guided GEPA patch search"), "seed_patch": OLD_BLOCK,
                "source_sha256": evaluator.source_hash, "model_call_cap": args.max_model_calls,
-               "prompt_template": PROMPT}
+               "prompt_template": prompt_template}
     (args.output_dir / "config.json").write_text(json.dumps(summary, indent=2) + "\n")
     try:
         result = gepa.optimize(
             seed_candidate={"patch": OLD_BLOCK}, trainset=[{"design": evaluator.source_hash}],
             valset=[{"design": evaluator.source_hash}], adapter=adapter,
-            reflection_lm=model, reflection_prompt_template=PROMPT,
+            reflection_lm=model, reflection_prompt_template=prompt_template,
             reflection_minibatch_size=1, max_metric_calls=8,
             stop_callbacks=[TimeoutStopCondition(180),
                             lambda state: model.calls >= args.max_model_calls],

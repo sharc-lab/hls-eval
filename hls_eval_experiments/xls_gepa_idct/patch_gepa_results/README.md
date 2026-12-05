@@ -1,5 +1,20 @@
 # Bounded IDCT patch GEPA probes
 
+## Guided follow-up
+
+One local Qwen call generated a two-line R2 rewrite that GEPA accepted. The
+prompt explicitly described which products to compute and how to combine them.
+The candidate passed all five protected tests and formal equivalence. A fresh
+evaluation of the saved source reproduced unit path 39 (baseline 40), score
+0.025 (baseline 0.0243902439, a 2.5% gain), and ASAP7 estimate 8474 ps
+(baseline 8488 ps). This single trial demonstrates guided reproduction of a
+known transformation. Independent discovery and generalization remain open.
+The transcript, exact implementation and GEPA summary are under `guided/`.
+To run this arm, add `--prompt-file hls_eval_experiments/xls_gepa_idct/patch_gepa_results/factor_prompt.txt`
+to the one-call command below and choose a fresh output directory.
+
+## Earlier probes
+
 These are exploratory runs against the pinned Chen IDCT. GEPA could change only
 the two R2 statements in the column transform. The original protected tests,
 top function, XLS configuration, and source stayed fixed. The runner is
