@@ -1,0 +1,5 @@
+Shorten the hardware arithmetic critical path of this DSLX block. Return equivalent local let statements in triple backticks. Preserve signed 32-bit wraparound, rounding and shifts. Outputs are y4 and y5. W1 and W7 are constants; w1mw7 = W1 - W7 and w1pw7 = W1 + W7. Each let shadows the previous binding only after its right-hand side has been evaluated.
+
+<curr_param>
+
+<side_info>

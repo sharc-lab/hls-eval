@@ -1,0 +1,147 @@
+{
+  "kind": "guided GEPA patch search",
+  "seed_patch": "  let y2 = (R2 * (y4 + y5) + s32:128) >> u32:8;\n  let y4 = (R2 * (y4 - y5) + s32:128) >> u32:8;",
+  "source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+  "model_call_cap": 1,
+  "prompt_template": "Rewrite only this DSLX block in the column transform of an 8x8 IDCT.\nThe arithmetic is signed 32-bit with wraparound. Keep the rounding constant\nand right shifts exactly as they are. Aim to reduce the XLS critical path by\nallowing constant products to run in parallel. You may add local let bindings.\nReturn only the complete replacement DSLX statements inside triple backticks.\n\nCurrent block:\n<curr_param>\n\nEvaluation feedback:\n<side_info>\n",
+  "best_patch": "  let y2 = (R2 * (y4 + y5) + s32:128) >> u32:8;\n  let y4 = (R2 * (y4 - y5) + s32:128) >> u32:8;",
+  "best_score": 0.024390243902439025,
+  "gepa_result": {
+    "candidates": [
+      {
+        "patch": "  let y2 = (R2 * (y4 + y5) + s32:128) >> u32:8;\n  let y4 = (R2 * (y4 - y5) + s32:128) >> u32:8;"
+      }
+    ],
+    "parents": [
+      [
+        null
+      ]
+    ],
+    "val_aggregate_scores": [
+      0.024390243902439025
+    ],
+    "val_subscores": [
+      {
+        "0": 0.024390243902439025
+      }
+    ],
+    "best_outputs_valset": {
+      "0": [
+        [
+          0,
+          {
+            "source_sha256": "97ec82ce92ca589e284833b050f917b8cdc5c0fe77e93cd2a1336aa9aad3a603",
+            "original_source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+            "correctness_status": "passed_testbench",
+            "testbench_passed": true,
+            "formal_status": "not_run",
+            "metrics": {
+              "critical_path_unit_delay": 40,
+              "optimized_ir_node_count": 1883,
+              "optimized_ir_operation_counts": {
+                "add": 296,
+                "array": 1,
+                "array_index": 64,
+                "bit_slice": 592,
+                "concat": 184,
+                "literal": 82,
+                "sign_ext": 264,
+                "sub": 224,
+                "umul": 176
+              },
+              "secondary_critical_path_estimate_ps": 8488
+            },
+            "score": 0.024390243902439025,
+            "is_baseline": true,
+            "ir_signature": "(f:bits[32][64])->bits[32][64]",
+            "feedback": "Passed 5 protected DSLX tests and fixed XLS codegen. Formal: not_run. Unit-model path: 40.",
+            "elapsed_seconds": 0.44647867399999086
+          }
+        ]
+      ]
+    },
+    "per_val_instance_best_candidates": {
+      "0": [
+        0
+      ]
+    },
+    "val_aggregate_subscores": null,
+    "per_objective_best_candidates": null,
+    "objective_pareto_front": null,
+    "discovery_eval_counts": [
+      0
+    ],
+    "total_metric_calls": 3,
+    "num_full_val_evals": 1,
+    "run_dir": "/tmp/xls-gepa-r2-patch-20261202-v1/gepa",
+    "seed": 20261202,
+    "_str_candidate_key": null,
+    "best_idx": 0,
+    "validation_schema_version": 2
+  },
+  "model_calls": 1,
+  "candidates": {
+    "5bf39edf2a502998f3fa742fbc4bdc36c84e98c8544e1b8e59f56bcdeb14c146": {
+      "patch": "  let y2 = (R2 * (y4 + y5) + s32:128) >> u32:8;\n  let y4 = (R2 * (y4 - y5) + s32:128) >> u32:8;",
+      "result": {
+        "source_sha256": "97ec82ce92ca589e284833b050f917b8cdc5c0fe77e93cd2a1336aa9aad3a603",
+        "original_source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+        "correctness_status": "passed_testbench",
+        "testbench_passed": true,
+        "formal_status": "not_run",
+        "metrics": {
+          "critical_path_unit_delay": 40,
+          "optimized_ir_node_count": 1883,
+          "optimized_ir_operation_counts": {
+            "add": 296,
+            "array": 1,
+            "array_index": 64,
+            "bit_slice": 592,
+            "concat": 184,
+            "literal": 82,
+            "sign_ext": 264,
+            "sub": 224,
+            "umul": 176
+          },
+          "secondary_critical_path_estimate_ps": 8488
+        },
+        "score": 0.024390243902439025,
+        "is_baseline": true,
+        "ir_signature": "(f:bits[32][64])->bits[32][64]",
+        "feedback": "Passed 5 protected DSLX tests and fixed XLS codegen. Formal: not_run. Unit-model path: 40.",
+        "elapsed_seconds": 0.44647867399999086
+      }
+    },
+    "394647305d843ad5b91fc56825653f76102a6702a87a8bac46d80c98e1df5c23": {
+      "patch": "let y2 = (R2 * (y4 + y5) + s32:128) >> u32:8;\nlet y4 = (R2 * (y4 - y5) + s32:128) >> u32:8;",
+      "result": {
+        "source_sha256": "e4a5049c2719d9aa81750da7e9f9597a98b7a7e36273e5a54ab1315ea9e0ba13",
+        "original_source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+        "correctness_status": "passed_testbench",
+        "testbench_passed": true,
+        "formal_status": "proven_equivalent",
+        "metrics": {
+          "critical_path_unit_delay": 40,
+          "optimized_ir_node_count": 1883,
+          "optimized_ir_operation_counts": {
+            "add": 296,
+            "array": 1,
+            "array_index": 64,
+            "bit_slice": 592,
+            "concat": 184,
+            "literal": 82,
+            "sign_ext": 264,
+            "sub": 224,
+            "umul": 176
+          },
+          "secondary_critical_path_estimate_ps": 8488
+        },
+        "score": 0.024390243902439025,
+        "is_baseline": false,
+        "ir_signature": "(f:bits[32][64])->bits[32][64]",
+        "feedback": "Passed 5 protected DSLX tests and fixed XLS codegen. Formal: proven_equivalent. Unit-model path: 40.",
+        "elapsed_seconds": 0.6260223140002381
+      }
+    }
+  }
+}

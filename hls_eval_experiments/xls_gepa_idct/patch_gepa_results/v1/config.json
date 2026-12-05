@@ -1,0 +1,7 @@
+{
+  "kind": "guided GEPA patch search",
+  "seed_patch": "  let y2 = (R2 * (y4 + y5) + s32:128) >> u32:8;\n  let y4 = (R2 * (y4 - y5) + s32:128) >> u32:8;",
+  "source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+  "model_call_cap": 1,
+  "prompt_template": "Rewrite only this DSLX block in the column transform of an 8x8 IDCT.\nThe arithmetic is signed 32-bit with wraparound. Keep the rounding constant\nand right shifts exactly as they are. Aim to reduce the XLS critical path by\nallowing constant products to run in parallel. You may add local let bindings.\nReturn only the complete replacement DSLX statements inside triple backticks.\n\nCurrent block:\n<curr_param>\n\nEvaluation feedback:\n<side_info>\n"
+}

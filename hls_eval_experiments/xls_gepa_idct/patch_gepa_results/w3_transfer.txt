@@ -1,0 +1,11 @@
+Port this worked example to the target DSLX block. Given T=C*(u+v)+B and
+outputs (T-D*u)>>S and (T-E*v)>>S, a distributed implementation is:
+let left = u;
+let right = v;
+let u = ((C - D) * left + C * right + B) >> S;
+let v = (C * left + (C - E) * right + B) >> S;
+Use y6,y7 for u,v. Use the existing W3,w3mw5,w3pw5 for C,D,E.
+Keep the original typed rounding and shift constants. Return only four
+replacement statements in a fenced block.
+<curr_param>
+<side_info>

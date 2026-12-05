@@ -1,0 +1,42 @@
+{
+  "selection": {
+    "axes": [
+      "row",
+      "col"
+    ],
+    "families": [
+      "w7",
+      "w3",
+      "r2"
+    ]
+  },
+  "result": {
+    "source_sha256": "c13409c9d3ac4322192be6179e04d292d09c99fbfde7c229fc9d9b08cf0eac0b",
+    "original_source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+    "correctness_status": "passed_testbench",
+    "testbench_passed": true,
+    "formal_status": "proven_equivalent",
+    "metrics": {
+      "critical_path_unit_delay": 35,
+      "optimized_ir_node_count": 1841,
+      "optimized_ir_operation_counts": {
+        "add": 336,
+        "array": 1,
+        "array_index": 64,
+        "bit_slice": 568,
+        "concat": 176,
+        "literal": 80,
+        "sign_ext": 232,
+        "smul": 32,
+        "sub": 176,
+        "umul": 176
+      },
+      "secondary_critical_path_estimate_ps": 7792
+    },
+    "score": 0.027777777777777776,
+    "is_baseline": false,
+    "ir_signature": "(f:bits[32][64])->bits[32][64]",
+    "feedback": "Passed 5 protected DSLX tests and fixed XLS codegen. Formal: proven_equivalent. Unit-model path: 35.",
+    "elapsed_seconds": 0.9551400039999862
+  }
+}

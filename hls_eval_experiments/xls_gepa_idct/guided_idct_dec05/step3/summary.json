@@ -1,0 +1,153 @@
+{
+  "kind": "guided GEPA patch search",
+  "seed_patch": "  let y8 = W3 * (y6 + y7) + s32:4;\n  let y6 = (y8 - w3mw5 * y6) >> u32:3;\n  let y7 = (y8 - w3pw5 * y7) >> u32:3;",
+  "source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+  "model_call_cap": 1,
+  "prompt_template": "Port this worked example to the target DSLX block. Given T=C*(u+v)+B and\noutputs (T-D*u)>>S and (T-E*v)>>S, a distributed implementation is:\nlet left = u;\nlet right = v;\nlet u = ((C - D) * left + C * right + B) >> S;\nlet v = (C * left + (C - E) * right + B) >> S;\nUse y6,y7 for u,v. Use the existing W3,w3mw5,w3pw5 for C,D,E.\nKeep the original typed rounding and shift constants. Return only four\nreplacement statements in a fenced block.\n<curr_param>\n<side_info>\n",
+  "block": "column-w3",
+  "parent_sha256": "709eb8116b65a89a1686b96288792f15c27945ecc7c6e0070a77070cc0743618",
+  "best_patch": "  let y8 = W3 * (y6 + y7) + s32:4;\n  let y6 = (y8 - w3mw5 * y6) >> u32:3;\n  let y7 = (y8 - w3pw5 * y7) >> u32:3;",
+  "best_score": 0.02631578947368421,
+  "gepa_result": {
+    "candidates": [
+      {
+        "patch": "  let y8 = W3 * (y6 + y7) + s32:4;\n  let y6 = (y8 - w3mw5 * y6) >> u32:3;\n  let y7 = (y8 - w3pw5 * y7) >> u32:3;"
+      }
+    ],
+    "parents": [
+      [
+        null
+      ]
+    ],
+    "val_aggregate_scores": [
+      0.02631578947368421
+    ],
+    "val_subscores": [
+      {
+        "0": 0.02631578947368421
+      }
+    ],
+    "best_outputs_valset": {
+      "0": [
+        [
+          0,
+          {
+            "source_sha256": "709eb8116b65a89a1686b96288792f15c27945ecc7c6e0070a77070cc0743618",
+            "original_source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+            "correctness_status": "passed_testbench",
+            "testbench_passed": true,
+            "formal_status": "proven_equivalent",
+            "metrics": {
+              "critical_path_unit_delay": 37,
+              "optimized_ir_node_count": 1829,
+              "optimized_ir_operation_counts": {
+                "add": 304,
+                "array": 1,
+                "array_index": 64,
+                "bit_slice": 560,
+                "concat": 176,
+                "literal": 84,
+                "sign_ext": 240,
+                "smul": 8,
+                "sub": 216,
+                "umul": 176
+              },
+              "secondary_critical_path_estimate_ps": 8132
+            },
+            "score": 0.02631578947368421,
+            "is_baseline": false,
+            "ir_signature": "(f:bits[32][64])->bits[32][64]",
+            "feedback": "Passed 5 protected DSLX tests and fixed XLS codegen. Formal: proven_equivalent. Unit-model path: 37.",
+            "elapsed_seconds": 0.9269337000000633
+          }
+        ]
+      ]
+    },
+    "per_val_instance_best_candidates": {
+      "0": [
+        0
+      ]
+    },
+    "val_aggregate_subscores": null,
+    "per_objective_best_candidates": null,
+    "objective_pareto_front": null,
+    "discovery_eval_counts": [
+      0
+    ],
+    "total_metric_calls": 3,
+    "num_full_val_evals": 1,
+    "run_dir": "/tmp/idct-step3-dec05/gepa",
+    "seed": 20261202,
+    "_str_candidate_key": null,
+    "best_idx": 0,
+    "validation_schema_version": 2
+  },
+  "model_calls": 1,
+  "reflection_calls": 1,
+  "candidates": {
+    "b24615e6ae6fba78410d6b0b887c896d78d34dfb30faf53b689b5f668490621a": {
+      "patch": "  let y8 = W3 * (y6 + y7) + s32:4;\n  let y6 = (y8 - w3mw5 * y6) >> u32:3;\n  let y7 = (y8 - w3pw5 * y7) >> u32:3;",
+      "result": {
+        "source_sha256": "709eb8116b65a89a1686b96288792f15c27945ecc7c6e0070a77070cc0743618",
+        "original_source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+        "correctness_status": "passed_testbench",
+        "testbench_passed": true,
+        "formal_status": "proven_equivalent",
+        "metrics": {
+          "critical_path_unit_delay": 37,
+          "optimized_ir_node_count": 1829,
+          "optimized_ir_operation_counts": {
+            "add": 304,
+            "array": 1,
+            "array_index": 64,
+            "bit_slice": 560,
+            "concat": 176,
+            "literal": 84,
+            "sign_ext": 240,
+            "smul": 8,
+            "sub": 216,
+            "umul": 176
+          },
+          "secondary_critical_path_estimate_ps": 8132
+        },
+        "score": 0.02631578947368421,
+        "is_baseline": false,
+        "ir_signature": "(f:bits[32][64])->bits[32][64]",
+        "feedback": "Passed 5 protected DSLX tests and fixed XLS codegen. Formal: proven_equivalent. Unit-model path: 37.",
+        "elapsed_seconds": 0.9269337000000633
+      }
+    },
+    "0d9626ece6cb1577f105c8d135fec109d1688049549344d4a3b58215633d4362": {
+      "patch": "let y8 = W3 * (y6 + y7) + s32:4;\nlet y6 = (y8 - w3mw5 * y6) >> u32:3;\nlet y7 = (y8 - w3pw5 * y7) >> u32:3;",
+      "result": {
+        "source_sha256": "7d46359d7b8c4dd0990efe4799f2ec580bf82a611a5a1628b316507e4d8926db",
+        "original_source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+        "correctness_status": "passed_testbench",
+        "testbench_passed": true,
+        "formal_status": "proven_equivalent",
+        "metrics": {
+          "critical_path_unit_delay": 37,
+          "optimized_ir_node_count": 1829,
+          "optimized_ir_operation_counts": {
+            "add": 304,
+            "array": 1,
+            "array_index": 64,
+            "bit_slice": 560,
+            "concat": 176,
+            "literal": 84,
+            "sign_ext": 240,
+            "smul": 8,
+            "sub": 216,
+            "umul": 176
+          },
+          "secondary_critical_path_estimate_ps": 8132
+        },
+        "score": 0.02631578947368421,
+        "is_baseline": false,
+        "ir_signature": "(f:bits[32][64])->bits[32][64]",
+        "feedback": "Passed 5 protected DSLX tests and fixed XLS codegen. Formal: proven_equivalent. Unit-model path: 37.",
+        "elapsed_seconds": 1.3523094270000229
+      }
+    }
+  }
+}

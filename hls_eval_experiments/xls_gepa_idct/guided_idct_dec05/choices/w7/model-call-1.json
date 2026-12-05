@@ -1,0 +1,26 @@
+{
+  "call": 1,
+  "request": {
+    "model": "qwen2.5-coder:3b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Select the equivalent matrix from the four options below. Return the\nchosen line verbatim in a fenced code block. No prose. Original equations:\nfirst = K*(x+y) + P*x, second = K*(x+y) - Q*y.\nThe first pair of coefficients multiplies x and y to produce first. The second\npair multiplies x and y to produce second.\nK+P,K,K,K+Q\nK-P,K,K,K-Q\nK+P,K,K,K-Q\nK-P,K,K,K+Q\noriginal\n# Example 1\n## Feedback\nPassed 5 protected DSLX tests and fixed XLS codegen. Formal: not_run. Unit-model path: 40.\n\n\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "num_predict": 256,
+      "temperature": 0
+    }
+  },
+  "timeout_seconds": 60,
+  "response": "```\nK+P,K,K,K+Q\n```",
+  "done_reason": "stop",
+  "usage": {
+    "prompt_eval_count": 176,
+    "eval_count": 13,
+    "total_duration": 5321454407
+  },
+  "elapsed_seconds": 5.337472580999986
+}

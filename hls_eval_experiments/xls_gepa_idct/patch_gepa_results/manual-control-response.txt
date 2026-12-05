@@ -1,0 +1,6 @@
+```
+let y4_old = y4;
+let y5_old = y5;
+let y2 = (R2 * y4_old + R2 * y5_old + s32:128) >> u32:8;
+let y4 = (R2 * y4_old - R2 * y5_old + s32:128) >> u32:8;
+```

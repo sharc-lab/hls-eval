@@ -1,0 +1,240 @@
+[
+  {
+    "edits": [
+      "w3-row"
+    ],
+    "result": {
+      "source_sha256": "353a1d96bb51efe7c4f3cf2ac6d06d360ece06c0561c52b7ba9e945e1458a044",
+      "original_source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+      "correctness_status": "passed_testbench",
+      "testbench_passed": true,
+      "formal_status": "proven_equivalent",
+      "metrics": {
+        "critical_path_unit_delay": 40,
+        "optimized_ir_node_count": 1924,
+        "optimized_ir_operation_counts": {
+          "add": 304,
+          "array": 1,
+          "array_index": 64,
+          "bit_slice": 624,
+          "concat": 192,
+          "literal": 83,
+          "sign_ext": 264,
+          "smul": 8,
+          "sub": 208,
+          "umul": 176
+        },
+        "secondary_critical_path_estimate_ps": 8488
+      },
+      "score": 0.024390243902439025,
+      "is_baseline": false,
+      "ir_signature": "(f:bits[32][64])->bits[32][64]",
+      "feedback": "Passed 5 protected DSLX tests and fixed XLS codegen. Formal: proven_equivalent. Unit-model path: 40.",
+      "elapsed_seconds": 1.5368545680000238
+    }
+  },
+  {
+    "edits": [
+      "w3-col"
+    ],
+    "result": {
+      "source_sha256": "edfb97ba2132fc36fd6b061922d2a71003c7e0f2ac1c9376023119ab3b342bd2",
+      "original_source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+      "correctness_status": "passed_testbench",
+      "testbench_passed": true,
+      "formal_status": "proven_equivalent",
+      "metrics": {
+        "critical_path_unit_delay": 40,
+        "optimized_ir_node_count": 1924,
+        "optimized_ir_operation_counts": {
+          "add": 320,
+          "array": 1,
+          "array_index": 64,
+          "bit_slice": 616,
+          "concat": 192,
+          "literal": 83,
+          "sign_ext": 256,
+          "smul": 8,
+          "sub": 208,
+          "umul": 176
+        },
+        "secondary_critical_path_estimate_ps": 8488
+      },
+      "score": 0.024390243902439025,
+      "is_baseline": false,
+      "ir_signature": "(f:bits[32][64])->bits[32][64]",
+      "feedback": "Passed 5 protected DSLX tests and fixed XLS codegen. Formal: proven_equivalent. Unit-model path: 40.",
+      "elapsed_seconds": 1.4311182050000184
+    }
+  },
+  {
+    "edits": [
+      "r2-col"
+    ],
+    "result": {
+      "source_sha256": "3ec8fbbc3183fbd5383dc40a23b260af83eb048cab984f0e3cbdc71f60d99c29",
+      "original_source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+      "correctness_status": "passed_testbench",
+      "testbench_passed": true,
+      "formal_status": "proven_equivalent",
+      "metrics": {
+        "critical_path_unit_delay": 39,
+        "optimized_ir_node_count": 1867,
+        "optimized_ir_operation_counts": {
+          "add": 296,
+          "array": 1,
+          "array_index": 64,
+          "bit_slice": 592,
+          "concat": 184,
+          "literal": 82,
+          "sign_ext": 248,
+          "sub": 224,
+          "umul": 176
+        },
+        "secondary_critical_path_estimate_ps": 8474
+      },
+      "score": 0.025,
+      "is_baseline": false,
+      "ir_signature": "(f:bits[32][64])->bits[32][64]",
+      "feedback": "Passed 5 protected DSLX tests and fixed XLS codegen. Formal: proven_equivalent. Unit-model path: 39.",
+      "elapsed_seconds": 1.2919980739999914
+    }
+  },
+  {
+    "edits": [
+      "r2-row"
+    ],
+    "result": {
+      "source_sha256": "52adbecfcf41cd2914c834f2451f3206834ef8252fffdb8642be4a8614e05fd6",
+      "original_source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+      "correctness_status": "passed_testbench",
+      "testbench_passed": true,
+      "formal_status": "proven_equivalent",
+      "metrics": {
+        "critical_path_unit_delay": 40,
+        "optimized_ir_node_count": 1883,
+        "optimized_ir_operation_counts": {
+          "add": 296,
+          "array": 1,
+          "array_index": 64,
+          "bit_slice": 592,
+          "concat": 184,
+          "literal": 82,
+          "sign_ext": 264,
+          "sub": 224,
+          "umul": 176
+        },
+        "secondary_critical_path_estimate_ps": 8488
+      },
+      "score": 0.024390243902439025,
+      "is_baseline": false,
+      "ir_signature": "(f:bits[32][64])->bits[32][64]",
+      "feedback": "Passed 5 protected DSLX tests and fixed XLS codegen. Formal: proven_equivalent. Unit-model path: 40.",
+      "elapsed_seconds": 1.5517356039999868
+    }
+  },
+  {
+    "edits": [
+      "r2-col",
+      "w3-row"
+    ],
+    "result": {
+      "source_sha256": "c5a2e05c687748b4d0967b11e5e51cba108411d19a7742d723e3b866042049ee",
+      "original_source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+      "correctness_status": "passed_testbench",
+      "testbench_passed": true,
+      "formal_status": "proven_equivalent",
+      "metrics": {
+        "critical_path_unit_delay": 39,
+        "optimized_ir_node_count": 1908,
+        "optimized_ir_operation_counts": {
+          "add": 304,
+          "array": 1,
+          "array_index": 64,
+          "bit_slice": 624,
+          "concat": 192,
+          "literal": 83,
+          "sign_ext": 248,
+          "smul": 8,
+          "sub": 208,
+          "umul": 176
+        },
+        "secondary_critical_path_estimate_ps": 8474
+      },
+      "score": 0.025,
+      "is_baseline": false,
+      "ir_signature": "(f:bits[32][64])->bits[32][64]",
+      "feedback": "Passed 5 protected DSLX tests and fixed XLS codegen. Formal: proven_equivalent. Unit-model path: 39.",
+      "elapsed_seconds": 1.1634033299999942
+    }
+  },
+  {
+    "edits": [
+      "r2-col",
+      "w3-col"
+    ],
+    "result": {
+      "source_sha256": "de9c9aa9190811db411a4c9dbbf6939bf7a13a954a315a0150acfad80197f3ad",
+      "original_source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+      "correctness_status": "passed_testbench",
+      "testbench_passed": true,
+      "formal_status": "proven_equivalent",
+      "metrics": {
+        "critical_path_unit_delay": 39,
+        "optimized_ir_node_count": 1908,
+        "optimized_ir_operation_counts": {
+          "add": 320,
+          "array": 1,
+          "array_index": 64,
+          "bit_slice": 616,
+          "concat": 192,
+          "literal": 83,
+          "sign_ext": 240,
+          "smul": 8,
+          "sub": 208,
+          "umul": 176
+        },
+        "secondary_critical_path_estimate_ps": 8474
+      },
+      "score": 0.025,
+      "is_baseline": false,
+      "ir_signature": "(f:bits[32][64])->bits[32][64]",
+      "feedback": "Passed 5 protected DSLX tests and fixed XLS codegen. Formal: proven_equivalent. Unit-model path: 39.",
+      "elapsed_seconds": 0.9924348900000268
+    }
+  },
+  {
+    "edits": [
+      "r2-col",
+      "r2-row"
+    ],
+    "result": {
+      "source_sha256": "7498b5f6e9e5c922d0268f2494c6d3cbb9fa577f45d711bd61085b628ea1f34d",
+      "original_source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+      "correctness_status": "passed_testbench",
+      "testbench_passed": true,
+      "formal_status": "proven_equivalent",
+      "metrics": {
+        "critical_path_unit_delay": 39,
+        "optimized_ir_node_count": 1867,
+        "optimized_ir_operation_counts": {
+          "add": 296,
+          "array": 1,
+          "array_index": 64,
+          "bit_slice": 592,
+          "concat": 184,
+          "literal": 82,
+          "sign_ext": 248,
+          "sub": 224,
+          "umul": 176
+        },
+        "secondary_critical_path_estimate_ps": 8474
+      },
+      "score": 0.025,
+      "is_baseline": false,
+      "ir_signature": "(f:bits[32][64])->bits[32][64]",
+      "feedback": "Passed 5 protected DSLX tests and fixed XLS codegen. Formal: proven_equivalent. Unit-model path: 39.",
+      "elapsed_seconds": 1.223140763999993
+    }
+  }
+]

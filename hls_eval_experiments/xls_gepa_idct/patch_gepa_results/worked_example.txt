@@ -1,0 +1,17 @@
+Port the following example to the target DSLX block. This is a hardware arithmetic
+strength reduction. Preserve the target's rounding and its right shifts.
+
+Example: a shared T = C*(u+v)+B, followed by (T+D*u)>>S and (T-E*v)>>S,
+can be replaced by:
+let left = u;
+let right = v;
+let u = ((C + D) * left + C * right + B) >> S;
+let v = (C * left + (C - E) * right + B) >> S;
+
+For the target use existing symbols W7, w1mw7, w1pw7 for C,D,E respectively.
+Map u,v to the original y4,y5; B,S are the original typed rounding constant and
+shift amount. Keep left and right as local names. Output only those four DSLX
+let statements inside one triple backtick block.
+
+<curr_param>
+<side_info>

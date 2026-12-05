@@ -1,0 +1,12 @@
+Adapt the following DSLX example to BOTH target butterflies, in their original order.
+Example for T=C*(u+v), U=T+D*u, V=T-E*v:
+let a = u;
+let b = v;
+let u = (C + D) * a + C * b;
+let v = C * a + (C - E) * b;
+For the first butterfly substitute u=x4, v=x5, C=W7, D=w1mw7, E=w1pw7.
+For the second substitute u=x6, v=x7, C=W3, D=w3mw5, E=w3pw5. Its U
+uses subtraction, so change C+D to C-D. Use c,d as the second pair of temporaries.
+Return just eight complete replacement DSLX lets in one triple backtick block.
+<curr_param>
+<side_info>
