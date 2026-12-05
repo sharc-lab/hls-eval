@@ -1,0 +1,7 @@
+{
+  "kind": "guided GEPA patch search",
+  "seed_patch": "  let y2 = (R2 * (y4 + y5) + s32:128) >> u32:8;\n  let y4 = (R2 * (y4 - y5) + s32:128) >> u32:8;",
+  "source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+  "model_call_cap": 1,
+  "prompt_template": "Rewrite only this DSLX block in the column transform of an 8x8 IDCT.\nThe current block scored 0.02439; returning it unchanged cannot improve it.\nApply distributivity to move R2 inside BOTH the sum and difference:\nK*(a+b) becomes K*a+K*b, and K*(a-b) becomes K*a-K*b.\nBecause DSLX let bindings shadow names, first save y4 and y5 into local\ny4_old and y5_old bindings; use those saved values for both outputs.\nKeep signed 32-bit arithmetic, the +s32:128 rounding constant, and each\n>> u32:8 shift in its original position. Return only complete replacement\nDSLX statements inside triple backticks, with no explanation.\n\nCurrent block:\n<curr_param>\n\nEvaluation feedback:\n<side_info>\n"
+}

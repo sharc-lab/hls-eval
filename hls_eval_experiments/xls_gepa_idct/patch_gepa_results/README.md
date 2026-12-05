@@ -1,0 +1,56 @@
+# Bounded IDCT patch GEPA probes
+
+These are exploratory runs against the pinned Chen IDCT. GEPA could change only
+the two R2 statements in the column transform. The original protected tests,
+top function, XLS configuration, and source stayed fixed. The runner is
+`../run_patch_gepa.py`. Each arm used local `qwen2.5-coder:3b`, temperature 0,
+at most one model call, a 256-token response cap, and a 60-second request
+timeout. No XLS rebuild was needed.
+
+| Arm | Model calls | Response | Best unit path | Best score |
+| --- | ---: | --- | ---: | ---: |
+| v1 | 1 | Returned the original R2 block | 40 | 0.0243902439 |
+| v2 | 1 | Added saved bindings, but did not distribute R2 over either expression | 40 | 0.0243902439 |
+| manual replay control | **0** | Supplied the known equivalent R2 patch | **39** | **0.025** |
+
+Both calls returned within 15 seconds. Neither produced a score improvement.
+The v2 prompt explicitly supplied the distributive-law transformation, so
+even a successful response from this arm would be a guided reproduction, not
+evidence of independent discovery. These runs must not be presented as a GEPA
+optimization result. The manually constructed positive controls and their
+formal checks are recorded separately in draft PR #17.
+
+The deterministic manual replay is a pipeline control. GEPA accepted its
+supplied patch as a better candidate. It passed all five protected tests and
+XLS formal equivalence; unit path fell from 40 to 39 and the configured score
+rose from 0.0243902439 to 0.025. This shows the adapter and evaluator can
+select a valid improvement when given one. It is **not a model-generated
+result** and made no Ollama request. The candidate's secondary ASAP7 estimate
+was 8474 ps versus 8488 ps baseline; these are XLS estimates.
+This control was reproduced with the evaluator from `main` at `abb96f8`
+(SHA-256 `3b7f74448fc64f9ab0bcdfa6e39bbac9b3ff7895a9733e27eeb17d8d0380bce4`)
+and pinned source SHA-256
+`1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced`.
+The focused main suite passed all 12 tests in the existing XLS container.
+
+Re-run the current v2 prompt in the preserved XLS container with `PYTHONPATH`
+pointing to the GEPA checkout and a fresh output directory. The earlier v1
+prompt is preserved in `v1/config.json`; the runner's current constant is v2.
+Model responses may differ on another run, even with temperature 0.
+
+```bash
+PYTHONPATH=/workspace/vendor/gepa/src python3 -m hls_eval_experiments.xls_gepa_idct.run_patch_gepa \
+  --source hls_eval_data/xls/idct_chen/idct_chen.x \
+  --xls-root /home/xls-developer/xls \
+  --output-dir /tmp/xls-gepa-r2-patch-new \
+  --max-model-calls 1
+```
+
+The saved records are `config.json`, `model-call-1.json`, and
+`summary.json` for each arm. Generated XLS intermediates remain in the
+preserved container and are not needed to interpret the saved outcomes.
+The control's saved `manual_replay/summary.json` and
+`manual_replay/replay-call-1.json` distinguish replay from a model response.
+To reproduce the control, append
+`--replay-response-file hls_eval_experiments/xls_gepa_idct/patch_gepa_results/manual-control-response.txt`
+to the command above and choose another fresh output directory.

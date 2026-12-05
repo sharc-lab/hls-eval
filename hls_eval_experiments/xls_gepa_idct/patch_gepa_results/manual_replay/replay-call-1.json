@@ -1,0 +1,5 @@
+{
+  "kind": "manual_control_replay",
+  "call": 1,
+  "response": "```\nlet y4_old = y4;\nlet y5_old = y5;\nlet y2 = (R2 * y4_old + R2 * y5_old + s32:128) >> u32:8;\nlet y4 = (R2 * y4_old - R2 * y5_old + s32:128) >> u32:8;\n```\n"
+}

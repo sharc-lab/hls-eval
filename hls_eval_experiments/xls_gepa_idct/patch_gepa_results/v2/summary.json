@@ -1,0 +1,147 @@
+{
+  "kind": "guided GEPA patch search",
+  "seed_patch": "  let y2 = (R2 * (y4 + y5) + s32:128) >> u32:8;\n  let y4 = (R2 * (y4 - y5) + s32:128) >> u32:8;",
+  "source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+  "model_call_cap": 1,
+  "prompt_template": "Rewrite only this DSLX block in the column transform of an 8x8 IDCT.\nThe current block scored 0.02439; returning it unchanged cannot improve it.\nApply distributivity to move R2 inside BOTH the sum and difference:\nK*(a+b) becomes K*a+K*b, and K*(a-b) becomes K*a-K*b.\nBecause DSLX let bindings shadow names, first save y4 and y5 into local\ny4_old and y5_old bindings; use those saved values for both outputs.\nKeep signed 32-bit arithmetic, the +s32:128 rounding constant, and each\n>> u32:8 shift in its original position. Return only complete replacement\nDSLX statements inside triple backticks, with no explanation.\n\nCurrent block:\n<curr_param>\n\nEvaluation feedback:\n<side_info>\n",
+  "best_patch": "  let y2 = (R2 * (y4 + y5) + s32:128) >> u32:8;\n  let y4 = (R2 * (y4 - y5) + s32:128) >> u32:8;",
+  "best_score": 0.024390243902439025,
+  "gepa_result": {
+    "candidates": [
+      {
+        "patch": "  let y2 = (R2 * (y4 + y5) + s32:128) >> u32:8;\n  let y4 = (R2 * (y4 - y5) + s32:128) >> u32:8;"
+      }
+    ],
+    "parents": [
+      [
+        null
+      ]
+    ],
+    "val_aggregate_scores": [
+      0.024390243902439025
+    ],
+    "val_subscores": [
+      {
+        "0": 0.024390243902439025
+      }
+    ],
+    "best_outputs_valset": {
+      "0": [
+        [
+          0,
+          {
+            "source_sha256": "97ec82ce92ca589e284833b050f917b8cdc5c0fe77e93cd2a1336aa9aad3a603",
+            "original_source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+            "correctness_status": "passed_testbench",
+            "testbench_passed": true,
+            "formal_status": "not_run",
+            "metrics": {
+              "critical_path_unit_delay": 40,
+              "optimized_ir_node_count": 1883,
+              "optimized_ir_operation_counts": {
+                "add": 296,
+                "array": 1,
+                "array_index": 64,
+                "bit_slice": 592,
+                "concat": 184,
+                "literal": 82,
+                "sign_ext": 264,
+                "sub": 224,
+                "umul": 176
+              },
+              "secondary_critical_path_estimate_ps": 8488
+            },
+            "score": 0.024390243902439025,
+            "is_baseline": true,
+            "ir_signature": "(f:bits[32][64])->bits[32][64]",
+            "feedback": "Passed 5 protected DSLX tests and fixed XLS codegen. Formal: not_run. Unit-model path: 40.",
+            "elapsed_seconds": 0.46771308899997166
+          }
+        ]
+      ]
+    },
+    "per_val_instance_best_candidates": {
+      "0": [
+        0
+      ]
+    },
+    "val_aggregate_subscores": null,
+    "per_objective_best_candidates": null,
+    "objective_pareto_front": null,
+    "discovery_eval_counts": [
+      0
+    ],
+    "total_metric_calls": 3,
+    "num_full_val_evals": 1,
+    "run_dir": "/tmp/xls-gepa-r2-patch-20261202-v2/gepa",
+    "seed": 20261202,
+    "_str_candidate_key": null,
+    "best_idx": 0,
+    "validation_schema_version": 2
+  },
+  "model_calls": 1,
+  "candidates": {
+    "5bf39edf2a502998f3fa742fbc4bdc36c84e98c8544e1b8e59f56bcdeb14c146": {
+      "patch": "  let y2 = (R2 * (y4 + y5) + s32:128) >> u32:8;\n  let y4 = (R2 * (y4 - y5) + s32:128) >> u32:8;",
+      "result": {
+        "source_sha256": "97ec82ce92ca589e284833b050f917b8cdc5c0fe77e93cd2a1336aa9aad3a603",
+        "original_source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+        "correctness_status": "passed_testbench",
+        "testbench_passed": true,
+        "formal_status": "not_run",
+        "metrics": {
+          "critical_path_unit_delay": 40,
+          "optimized_ir_node_count": 1883,
+          "optimized_ir_operation_counts": {
+            "add": 296,
+            "array": 1,
+            "array_index": 64,
+            "bit_slice": 592,
+            "concat": 184,
+            "literal": 82,
+            "sign_ext": 264,
+            "sub": 224,
+            "umul": 176
+          },
+          "secondary_critical_path_estimate_ps": 8488
+        },
+        "score": 0.024390243902439025,
+        "is_baseline": true,
+        "ir_signature": "(f:bits[32][64])->bits[32][64]",
+        "feedback": "Passed 5 protected DSLX tests and fixed XLS codegen. Formal: not_run. Unit-model path: 40.",
+        "elapsed_seconds": 0.46771308899997166
+      }
+    },
+    "eece87ca7f0add877f582ce9ec7d9aea3e08e8327255069f8075dbdf1acf48a6": {
+      "patch": "let y4_old = y4;\nlet y5_old = y5;\n\nlet y2 = (R2 * (y4_old + y5_old) + s32:128) >> u32:8;\nlet y4 = (R2 * (y4_old - y5_old) + s32:128) >> u32:8;",
+      "result": {
+        "source_sha256": "5505ee4f1a72d26265db2c38e080cfc17c0fcb44deaa8be028310731606f3ddb",
+        "original_source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+        "correctness_status": "passed_testbench",
+        "testbench_passed": true,
+        "formal_status": "proven_equivalent",
+        "metrics": {
+          "critical_path_unit_delay": 40,
+          "optimized_ir_node_count": 1883,
+          "optimized_ir_operation_counts": {
+            "add": 296,
+            "array": 1,
+            "array_index": 64,
+            "bit_slice": 592,
+            "concat": 184,
+            "literal": 82,
+            "sign_ext": 264,
+            "sub": 224,
+            "umul": 176
+          },
+          "secondary_critical_path_estimate_ps": 8488
+        },
+        "score": 0.024390243902439025,
+        "is_baseline": false,
+        "ir_signature": "(f:bits[32][64])->bits[32][64]",
+        "feedback": "Passed 5 protected DSLX tests and fixed XLS codegen. Formal: proven_equivalent. Unit-model path: 40.",
+        "elapsed_seconds": 0.7102775309999743
+      }
+    }
+  }
+}
