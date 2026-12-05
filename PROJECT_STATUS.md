@@ -40,3 +40,7 @@ Both pinned source files match the SHA256 values in their HLSFactory provenance 
 ## Next command
 
 Review the focused third-design PR against PR #12's integration branch. Do not merge either PR from this experiment. A future search can improve the candidate prompt or model, but must keep the source and XLS settings pinned and report only valid score gains.
+
+## December 5 guided IDCT result
+
+Three guided GEPA proposals composed to give a formally equivalent unit path of 36 (original 40, score gain 10.81%). Independent replay reproduced 8132 ps versus 8488 ps on the fixed secondary XLS estimate. The deterministic row transfer matched the prior path-35 control. See [the report and reproducible commands](hls_eval_experiments/xls_gepa_idct/guided_idct_dec05/README.md) for all 13 model trials and 45 control runs. The results extend the experiment in draft PR #18. Next test the paired-edit policy on a separate pinned design.

@@ -1,0 +1,161 @@
+{
+  "kind": "guided GEPA patch search",
+  "seed_patch": "  let y8 = W7 * (y4 + y5) + s32:4;\n  let y4 = (y8 + w1mw7 * y4) >> u32:3;\n  let y5 = (y8 - w1pw7 * y5) >> u32:3;",
+  "source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+  "model_call_cap": 1,
+  "prompt_template": "Port the following example to the target DSLX block. This is a hardware arithmetic\nstrength reduction. Preserve the target's rounding and its right shifts.\n\nExample: a shared T = C*(u+v)+B, followed by (T+D*u)>>S and (T-E*v)>>S,\ncan be replaced by:\nlet left = u;\nlet right = v;\nlet u = ((C + D) * left + C * right + B) >> S;\nlet v = (C * left + (C - E) * right + B) >> S;\n\nFor the target use existing symbols W7, w1mw7, w1pw7 for C,D,E respectively.\nMap u,v to the original y4,y5; B,S are the original typed rounding constant and\nshift amount. Keep left and right as local names. Output only those four DSLX\nlet statements inside one triple backtick block.\n\n<curr_param>\n<side_info>\n",
+  "best_patch": "let left = y4;\nlet right = y5;\nlet y4 = ((W7 + w1mw7) * left + W7 * right + s32:4) >> u32:3;\nlet y5 = (W7 * left + (W7 - w1pw7) * right + s32:4) >> u32:3;",
+  "best_score": 0.02564102564102564,
+  "gepa_result": {
+    "candidates": [
+      {
+        "patch": "  let y8 = W7 * (y4 + y5) + s32:4;\n  let y4 = (y8 + w1mw7 * y4) >> u32:3;\n  let y5 = (y8 - w1pw7 * y5) >> u32:3;"
+      },
+      {
+        "patch": "let left = y4;\nlet right = y5;\nlet y4 = ((W7 + w1mw7) * left + W7 * right + s32:4) >> u32:3;\nlet y5 = (W7 * left + (W7 - w1pw7) * right + s32:4) >> u32:3;"
+      }
+    ],
+    "parents": [
+      [
+        null
+      ],
+      [
+        0
+      ]
+    ],
+    "val_aggregate_scores": [
+      0.024390243902439025,
+      0.02564102564102564
+    ],
+    "val_subscores": [
+      {
+        "0": 0.024390243902439025
+      },
+      {
+        "0": 0.02564102564102564
+      }
+    ],
+    "best_outputs_valset": {
+      "0": [
+        [
+          1,
+          {
+            "source_sha256": "bf3c93382ba304765b5627b67d841739e06c694f449f89dc8b3ea5ba9be29b41",
+            "original_source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+            "correctness_status": "passed_testbench",
+            "testbench_passed": true,
+            "formal_status": "proven_equivalent",
+            "metrics": {
+              "critical_path_unit_delay": 38,
+              "optimized_ir_node_count": 1845,
+              "optimized_ir_operation_counts": {
+                "add": 304,
+                "array": 1,
+                "array_index": 64,
+                "bit_slice": 560,
+                "concat": 176,
+                "literal": 84,
+                "sign_ext": 256,
+                "smul": 8,
+                "sub": 216,
+                "umul": 176
+              },
+              "secondary_critical_path_estimate_ps": 8146
+            },
+            "score": 0.02564102564102564,
+            "is_baseline": false,
+            "ir_signature": "(f:bits[32][64])->bits[32][64]",
+            "feedback": "Passed 5 protected DSLX tests and fixed XLS codegen. Formal: proven_equivalent. Unit-model path: 38.",
+            "elapsed_seconds": 1.227317212999992
+          }
+        ]
+      ]
+    },
+    "per_val_instance_best_candidates": {
+      "0": [
+        1
+      ]
+    },
+    "val_aggregate_subscores": null,
+    "per_objective_best_candidates": null,
+    "objective_pareto_front": null,
+    "discovery_eval_counts": [
+      0,
+      3
+    ],
+    "total_metric_calls": 4,
+    "num_full_val_evals": 2,
+    "run_dir": "/tmp/idct-example-dec05/gepa",
+    "seed": 20261202,
+    "_str_candidate_key": null,
+    "best_idx": 1,
+    "validation_schema_version": 2
+  },
+  "model_calls": 1,
+  "reflection_calls": 1,
+  "candidates": {
+    "191ccf1d1b500c99b6ee026959751a86671d6006e6f6f951fc32fd38ccbf5bb4": {
+      "patch": "  let y8 = W7 * (y4 + y5) + s32:4;\n  let y4 = (y8 + w1mw7 * y4) >> u32:3;\n  let y5 = (y8 - w1pw7 * y5) >> u32:3;",
+      "result": {
+        "source_sha256": "97ec82ce92ca589e284833b050f917b8cdc5c0fe77e93cd2a1336aa9aad3a603",
+        "original_source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+        "correctness_status": "passed_testbench",
+        "testbench_passed": true,
+        "formal_status": "not_run",
+        "metrics": {
+          "critical_path_unit_delay": 40,
+          "optimized_ir_node_count": 1883,
+          "optimized_ir_operation_counts": {
+            "add": 296,
+            "array": 1,
+            "array_index": 64,
+            "bit_slice": 592,
+            "concat": 184,
+            "literal": 82,
+            "sign_ext": 264,
+            "sub": 224,
+            "umul": 176
+          },
+          "secondary_critical_path_estimate_ps": 8488
+        },
+        "score": 0.024390243902439025,
+        "is_baseline": true,
+        "ir_signature": "(f:bits[32][64])->bits[32][64]",
+        "feedback": "Passed 5 protected DSLX tests and fixed XLS codegen. Formal: not_run. Unit-model path: 40.",
+        "elapsed_seconds": 0.5779257459999485
+      }
+    },
+    "492d6c03fe02121ad7592c4815af0f9a35a51358c70186915173f4142e662a42": {
+      "patch": "let left = y4;\nlet right = y5;\nlet y4 = ((W7 + w1mw7) * left + W7 * right + s32:4) >> u32:3;\nlet y5 = (W7 * left + (W7 - w1pw7) * right + s32:4) >> u32:3;",
+      "result": {
+        "source_sha256": "bf3c93382ba304765b5627b67d841739e06c694f449f89dc8b3ea5ba9be29b41",
+        "original_source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+        "correctness_status": "passed_testbench",
+        "testbench_passed": true,
+        "formal_status": "proven_equivalent",
+        "metrics": {
+          "critical_path_unit_delay": 38,
+          "optimized_ir_node_count": 1845,
+          "optimized_ir_operation_counts": {
+            "add": 304,
+            "array": 1,
+            "array_index": 64,
+            "bit_slice": 560,
+            "concat": 176,
+            "literal": 84,
+            "sign_ext": 256,
+            "smul": 8,
+            "sub": 216,
+            "umul": 176
+          },
+          "secondary_critical_path_estimate_ps": 8146
+        },
+        "score": 0.02564102564102564,
+        "is_baseline": false,
+        "ir_signature": "(f:bits[32][64])->bits[32][64]",
+        "feedback": "Passed 5 protected DSLX tests and fixed XLS codegen. Formal: proven_equivalent. Unit-model path: 38.",
+        "elapsed_seconds": 1.227317212999992
+      }
+    }
+  }
+}

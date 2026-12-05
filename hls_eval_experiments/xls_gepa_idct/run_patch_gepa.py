@@ -61,12 +61,13 @@ def valid_patch(patch: str, outputs=("y2", "y4")) -> bool:
 class PatchAdapter:
     propose_new_texts = None
 
-    def __init__(self, evaluator: XLSGepaEvaluator, output_dir: Path, block=OLD_BLOCK):
+    def __init__(self, evaluator: XLSGepaEvaluator, output_dir: Path, block=OLD_BLOCK, parent=None, outputs=None):
         self.evaluator = evaluator
         self.output_dir = output_dir
-        self.original = evaluator.editable_implementation
+        self.parent = parent
+        self.original = parent if parent is not None else evaluator.editable_implementation
         self.block = block
-        self.outputs = ("y4", "y5") if block == COLUMN_STAGE1 else ("y2", "y4")
+        self.outputs = outputs or (("y4", "y5") if block == COLUMN_STAGE1 else ("y2", "y4"))
         if self.original.count(block) != 1:
             raise ValueError("Pinned IDCT does not contain exactly one target block")
         self.seen = {}
@@ -74,7 +75,7 @@ class PatchAdapter:
     def evaluate(self, batch, candidate, capture_traces=False):
         patch = candidate["patch"]
         if patch == self.block:
-            result = self.evaluator.evaluate()
+            result = self.evaluator.evaluate(self.parent)
         elif not valid_patch(patch, self.outputs):
             result = {"correctness_status": "rejected", "formal_status": "not_run",
                       "score": 0.0, "metrics": {}, "feedback": "Invalid bounded DSLX patch"}
@@ -170,11 +171,33 @@ def main():
     parser.add_argument("--replay-response-file", type=Path,
                         help="Use a saved manual response without any Ollama request")
     parser.add_argument("--prompt-file", type=Path, help="Use a saved GEPA reflection prompt")
-    parser.add_argument("--block", choices=("r2", "column-stage1"), default="r2")
+    parser.add_argument("--block", choices=("r2", "column-stage1", "row-r2", "row-stage1", "column-w3", "row-pair"), default="r2")
+    parser.add_argument("--parent", type=Path, help="Start from a verified implementation while keeping the original oracle")
     args = parser.parse_args()
-    if args.block == "column-stage1" and not args.prompt_file:
-        parser.error("column-stage1 requires a block-specific --prompt-file")
+    if args.block != "r2" and not args.prompt_file:
+        parser.error("This target requires a block-specific --prompt-file")
     block = OLD_BLOCK if args.block == "r2" else COLUMN_STAGE1
+    outputs = ("y2", "y4") if args.block == "r2" else ("y4", "y5")
+    if args.block == "row-r2":
+        block, outputs = OLD_BLOCK.replace("y", "x"), ("x2", "x4")
+    elif args.block == "row-stage1":
+        block = ("  let x8 = W7 * (x4 + x5);\n"
+                 "  let x4 = x8 + w1mw7 * x4;\n"
+                 "  let x5 = x8 - w1pw7 * x5;")
+        outputs = ("x4", "x5")
+    elif args.block == "column-w3":
+        block = ("  let y8 = W3 * (y6 + y7) + s32:4;\n"
+                 "  let y6 = (y8 - w3mw5 * y6) >> u32:3;\n"
+                 "  let y7 = (y8 - w3pw5 * y7) >> u32:3;")
+        outputs = ("y6", "y7")
+    elif args.block == "row-pair":
+        block = ("  let x8 = W7 * (x4 + x5);\n"
+                 "  let x4 = x8 + w1mw7 * x4;\n"
+                 "  let x5 = x8 - w1pw7 * x5;\n"
+                 "  let x8 = W3 * (x6 + x7);\n"
+                 "  let x6 = x8 - w3mw5 * x6;\n"
+                 "  let x7 = x8 - w3pw5 * x7;")
+        outputs = ("x4", "x5", "x6", "x7")
     prompt_template = args.prompt_file.read_text() if args.prompt_file else PROMPT
     if not 1 <= args.max_model_calls <= 2:
         parser.error("max-model-calls must be 1 or 2")
@@ -182,7 +205,12 @@ def main():
     evaluator = XLSGepaEvaluator(
         args.source, args.xls_root, args.output_dir / "evaluation",
         XLSGepaConfig(top="idct", max_model_calls=args.max_model_calls))
-    adapter = PatchAdapter(evaluator, args.output_dir, block)
+    parent = args.parent.read_text() if args.parent else None
+    if parent is not None:
+        check = evaluator.evaluate(parent)
+        if not check["testbench_passed"] or check["formal_status"] != "proven_equivalent":
+            raise ValueError("Parent failed verification against pinned original")
+    adapter = PatchAdapter(evaluator, args.output_dir, block, parent, outputs)
     model = (ReplayResponse(args.output_dir, args.replay_response_file,
                             args.max_model_calls) if args.replay_response_file
              else BoundedOllama(args.output_dir, args.ollama_url,
@@ -190,7 +218,8 @@ def main():
     summary = {"kind": ("manual replay control" if args.replay_response_file
                         else "guided GEPA patch search"), "seed_patch": block,
                "source_sha256": evaluator.source_hash, "model_call_cap": args.max_model_calls,
-               "prompt_template": prompt_template}
+               "prompt_template": prompt_template, "block": args.block,
+               "parent_sha256": hashlib.sha256(parent.encode()).hexdigest() if parent is not None else None}
     (args.output_dir / "config.json").write_text(json.dumps(summary, indent=2) + "\n")
     try:
         result = gepa.optimize(

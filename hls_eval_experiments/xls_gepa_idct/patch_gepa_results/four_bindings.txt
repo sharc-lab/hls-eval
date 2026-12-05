@@ -1,0 +1,5 @@
+Generate a replacement for the supplied IDCT butterfly. Return a single fenced DSLX code block containing exactly four let statements, in order: save y4 as a, save y5 as b, assign y4, assign y5. All other names already exist: never define any other name. In each output collect coefficients of a and b algebraically to remove the y8 dependency. Symbols W7, w1mw7, and w1pw7 must appear in the returned arithmetic where required. Keep the original rounding addition inside each final right shift. DSLX constants are s32:4 and u32:3. Show only the four statements.
+
+<curr_param>
+
+<side_info>

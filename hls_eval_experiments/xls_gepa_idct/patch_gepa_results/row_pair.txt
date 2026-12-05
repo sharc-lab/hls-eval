@@ -1,0 +1,10 @@
+Port the two independent butterfly blocks together. For t = C*(u+v),
+(t+D*u,t-E*v) equals ((C+D)*u+C*v,C*u+(C-E)*v). For (t-D*u,t-E*v)
+the first coefficient changes to C-D. Preserve the signs of the target.
+Use the already declared coefficients exactly as written. Save x4,x5 in a,b
+and x6,x7 in c,d before reassigning them. There is no rounding or shift in
+this row stage. Output exactly eight DSLX let statements, one per line,
+inside one triple-backtick block. No explanation or additional definitions.
+
+<curr_param>
+<side_info>

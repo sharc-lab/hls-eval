@@ -1,0 +1,48 @@
+{
+  "calls": 1,
+  "best": {
+    "matrix": "original"
+  },
+  "candidates": {
+    "original": {
+      "source_sha256": "97ec82ce92ca589e284833b050f917b8cdc5c0fe77e93cd2a1336aa9aad3a603",
+      "original_source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+      "correctness_status": "passed_testbench",
+      "testbench_passed": true,
+      "formal_status": "not_run",
+      "metrics": {
+        "critical_path_unit_delay": 40,
+        "optimized_ir_node_count": 1883,
+        "optimized_ir_operation_counts": {
+          "add": 296,
+          "array": 1,
+          "array_index": 64,
+          "bit_slice": 592,
+          "concat": 184,
+          "literal": 82,
+          "sign_ext": 264,
+          "sub": 224,
+          "umul": 176
+        },
+        "secondary_critical_path_estimate_ps": 8488
+      },
+      "score": 0.024390243902439025,
+      "is_baseline": true,
+      "ir_signature": "(f:bits[32][64])->bits[32][64]",
+      "feedback": "Passed 5 protected DSLX tests and fixed XLS codegen. Formal: not_run. Unit-model path: 40.",
+      "elapsed_seconds": 0.6557643770000254
+    },
+    "K+P,K,K,K+Q": {
+      "source_sha256": "bdfb058444dddea4ee85213a56b46521cebd9e72f9f3bc2d6b264d7cb192e99e",
+      "original_source_sha256": "1166b8a58483a166550de600e1d910c3b12c253682ba0fc5156ae17e637cbced",
+      "correctness_status": "rejected",
+      "testbench_passed": false,
+      "formal_status": "not_run",
+      "metrics": {},
+      "score": 0.0,
+      "is_baseline": false,
+      "feedback": "protected_tests: [ RUN UNITTEST  ] idct_row_test\n[            OK ]\n[ RUN UNITTEST  ] idct0_test\n[            OK ]\n[ RUN UNITTEST  ] idct1_test\n[            OK ]\n[ RUN UNITTEST  ] idct2_test\n[            OK ]\n[ RUN UNITTEST  ] idct3_test\n/tmp/idct-choices-dec05/evaluation/candidates/bdfb058444dddea4ee85213a56b46521cebd9e72f9f3bc2d6b264d7cb192e99e/protected_tests.x:357:12-357:31\n0355:     -44, -47,  -9, -12, -30, -33, -38, -37,  //\n0356:   ];\n0357:   assert_eq(want, idct(input))\n~~~~~~~~~~~~~~~~~^-----------------^ FailureError: The program being interpreted failed!\n  lhs and rhs were not equal:\n  [\n      s32:21,\n      s32:-10,\n      s32:-26,\n      s32:-61,\n      s32:-43,\n      s32:-17,\n      s32:-22,\n      s32:-8,\n<     s32:5,\n>     s32:0,\n      s32:-28,\n<     s32:-47,\n>     s32:-56,\n<     s32:-73,\n>     s32:-58,\n<     s32:-11,\n>     s32:-17,\n<     s32:-14,\n>     s32:-17,\n<     s32:-24,\n>     s32:-18,\n<     s32:-17,\n>     s32:-28,\n<     s32:-14,\n>     s32:-9,\n<     s32:-31,\n>     s32:-30,\n<     s32:-61,\n>     s32:-51,\n<     s32:-45,\n>     s32:-60,\n<     s32:-5,\n>     s32:1,\n<     s32:-18,\n>     s32:-15,\n<     s32:-22,\n>     s32:-28,\n<     s32:-34,\n>     s32:-23,\n      s32:-23,\n      s32:-36,\n      s32:-49,\n      s32:-32,\n      s32:-12,\n      s32:-33,\n      s32:-33,\n      s32:-35,\n      s32:-30,\n      s32:-39,\n      s32:-53,\n      s32:-8,\n      s32:-19,\n      s32:-31,\n      s32:-43,\n      s32:-42,\n<     s32:-41,\n>     s32:-36,\n<     s32:-43,\n>     s32:-42,\n<     s32:-50,\n>     s32:-40,\n<     s32:-4,\n>     s32:-19,\n<     s32:-15,\n>     s32:-9,\n<     s32:-33,\n>     s32:-30,\n<     s32:-44,\n>     s32:-51,\n<     s32:-66,\n>     s32:-56,\n<     s32:-40,\n>     s32:-45,\n<     s32:-38,\n>     s32:-39,\n<     s32:-21,\n>     s32:-30,\n<     s32:-14,\n>     s32:1,\n<     s32:-17,\n>     s32:-23,\n<     s32:-26,\n>     s32:-29,\n<     s32:-46,\n>     s32:-40,\n<     s32:-52,\n>     s32:-63,\n      s32:-44,\n      s32:-47,\n      s32:-9,\n      s32:-12,\n      s32:-30,\n      s32:-33,\n      s32:-38,\n      s32:-37\n  ]\n; first differing index: 8 :: 5 vs 0\n0358: }\n[        FAILED ] idct3_test\n[===============] 5 test(s) ran; 1 failed; 0 skipped.\n",
+      "elapsed_seconds": 0.11105123499999081
+    }
+  }
+}

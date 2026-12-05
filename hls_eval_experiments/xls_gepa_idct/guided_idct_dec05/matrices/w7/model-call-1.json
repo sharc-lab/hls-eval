@@ -1,0 +1,26 @@
+{
+  "call": 1,
+  "request": {
+    "model": "qwen2.5-coder:3b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Convert the following two-output arithmetic into a 2-by-2 matrix.\nInputs are x and y. Constants are K, P, Q. Let t=K*(x+y).\nFirst output: t + P*x. Second output: t - Q*y.\nWhat are the four coefficients in row-major order? Answer as four comma-separated\nexpressions in a single triple-backtick block, and nothing else. Valid expressions\nare K, P, Q, or a sum or difference of two of these symbols. Do not use x or y\nin the answer. Rounding after the linear map is handled by the caller.\n\nCurrent representation: original\n# Example 1\n## Feedback\nPassed 5 protected DSLX tests and fixed XLS codegen. Formal: not_run. Unit-model path: 40.\n\n\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "num_predict": 256,
+      "temperature": 0
+    }
+  },
+  "timeout_seconds": 60,
+  "response": "K*P, K*Q, P*x, -Q*y",
+  "done_reason": "stop",
+  "usage": {
+    "prompt_eval_count": 196,
+    "eval_count": 15,
+    "total_duration": 5318092417
+  },
+  "elapsed_seconds": 5.330431693999998
+}
