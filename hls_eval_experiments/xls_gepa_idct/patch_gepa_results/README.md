@@ -77,3 +77,14 @@ With --block column-stage1 and --prompt-file pointing to stage1_prompt.txt, one 
 ## Same-block comparison and manual extension
 
 One additional Qwen call on the first column stage used the previous timing prompt plus a coefficient-collection hint. The original timing-only trial repeated the input. The hinted proposal dropped rounding and failed three of five tests (score zero, formal check skipped). Separately, a manual extension of the saved guided R2 candidate preserved rounding and collected the stage-one coefficients. An initial expression left two unused DSLX bindings and was rejected. The corrected extension passed all five tests and formal equivalence. Unit path fell from 40 (baseline) to 39 (guided R2) to 37 (combined). Scores were 0.02439024, 0.025 and 0.02631579, respectively. The combined ASAP7 estimate was 8132 ps versus 8488 ps baseline. The model-only gain remains 2.5%. See stage1_guided/ for the two outcomes. Reproduce the model call with the stage1 command above and stage1_guided_prompt.txt; evaluate manual-combined.x against the pinned IDCT using run_xls_gepa --candidate.
+
+## Contribution of each edit
+
+| Edit | Unit path | Score gain vs baseline | ASAP7 estimate |
+| --- | ---: | ---: | ---: |
+| Original | 40 | 0% | 8488 ps |
+| Guided model R2 only | 39 | 2.50% | 8474 ps |
+| Manual stage one only | 38 | 5.13% | 8146 ps |
+| Both | 37 | 7.89% | 8132 ps |
+
+All three edited candidates passed five protected tests and formal equivalence. On this IDCT, the two path reductions add to three units. Estimates use the fixed XLS configuration. A separate single-call stage-one trial supplied both coefficient pairs. Qwen redeclared two existing constants, leaving their original bindings unused. XLS rejected the proposal before formal checking. Reproduction uses the previous column-stage1 command with stage1_coefficients.txt. The manual-stage1-only.x control uses the original R2 block and can be evaluated with run_xls_gepa --candidate.
