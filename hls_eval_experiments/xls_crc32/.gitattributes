@@ -1,0 +1,2 @@
+*.x -text whitespace=-blank-at-eof
+*.log -text

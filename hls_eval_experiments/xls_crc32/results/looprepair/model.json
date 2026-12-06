@@ -1,0 +1,32 @@
+{
+  "selected": {
+    "body": "for (j, word): (u32, u32) in u32:0..u32:32 {\n    word ^ ((xor_reduce(message & masks[j]) as u32) << j)\n}"
+  },
+  "model_calls": 1,
+  "records": {
+    "for (j, word): (u32, u32) in u32:0..u32:32 {\n    word ^ ((xor_reduce(message & masks[j]) as u32) << j)\n}": {
+      "source_sha256": "297a7f3267325bd6122e95626e344dc8d3995bcaa4cdc8032c8a92ffa3f501bf",
+      "original_source_sha256": "28060b7f3243a3f2bf632d4299d495bdfd3183b2183299655efad9d4c0f6146f",
+      "correctness_status": "rejected",
+      "testbench_passed": false,
+      "formal_status": "not_run",
+      "metrics": {},
+      "score": 0.0,
+      "is_baseline": false,
+      "feedback": "protected_tests: /tmp/crc32-looprepair-dec06/evaluation/candidates/297a7f3267325bd6122e95626e344dc8d3995bcaa4cdc8032c8a92ffa3f501bf/protected_tests.x:9:1-9:2\n0007:     word ^ ((xor_reduce(message & masks[j]) as u32) << j)\n0008: }\n0009: }\n~~~~~~^ ParseError: Expected '(' for construct starting with 'keyword:for' @ /tmp/crc32-looprepair-dec06/evaluation/candidates/297a7f3267325bd6122e95626e344dc8d3995bcaa4cdc8032c8a92ffa3f501bf/protected_tests.x:6:1-6:4, got '}': Need an initial accumulator value to start the for loop.\n0010: \n0011: \n",
+      "elapsed_seconds": 0.004057312999975693
+    },
+    "for (j, word): (u32, u32) in u32:0..u32:32 {\n    base = word ^ ((xor_reduce(message & masks[j]) as u32) << j)\n}": {
+      "source_sha256": "4a004de6a1386340d7c8d79387ac143f5780f0106b89a965ca08ae8b8d8bdde9",
+      "original_source_sha256": "28060b7f3243a3f2bf632d4299d495bdfd3183b2183299655efad9d4c0f6146f",
+      "correctness_status": "rejected",
+      "testbench_passed": false,
+      "formal_status": "not_run",
+      "metrics": {},
+      "score": 0.0,
+      "is_baseline": false,
+      "feedback": "protected_tests: /tmp/crc32-looprepair-dec06/evaluation/candidates/4a004de6a1386340d7c8d79387ac143f5780f0106b89a965ca08ae8b8d8bdde9/protected_tests.x:7:10-7:11\n0005:     let base = u32:3523407757;\n0006: for (j, word): (u32, u32) in u32:0..u32:32 {\n0007:     base = word ^ ((xor_reduce(message & masks[j]) as u32) << j)\n~~~~~~~~~~~~~~~^ ParseError: Expected '}', got '='\n0008: }\n0009: }\n",
+      "elapsed_seconds": 0.007268280000062077
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "selected": {
+    "body": "original serial CRC"
+  },
+  "model_calls": 1,
+  "records": {
+    "original serial CRC": {
+      "source_sha256": "2a586cebb7edaf5c1ee41a49b9c00c5ba36e12e305e92f1f54f821014e0dc2cc",
+      "original_source_sha256": "28060b7f3243a3f2bf632d4299d495bdfd3183b2183299655efad9d4c0f6146f",
+      "correctness_status": "passed_testbench",
+      "testbench_passed": true,
+      "formal_status": "not_run",
+      "metrics": {
+        "critical_path_unit_delay": 25,
+        "optimized_ir_node_count": 128,
+        "optimized_ir_operation_counts": {
+          "bit_slice": 40,
+          "concat": 20,
+          "literal": 1,
+          "not": 25,
+          "sign_ext": 7,
+          "xor": 35
+        },
+        "secondary_critical_path_estimate_ps": 360
+      },
+      "score": 0.038461538461538464,
+      "is_baseline": true,
+      "ir_signature": "(message:bits[8])->bits[32]",
+      "feedback": "Passed 1 protected DSLX tests and fixed XLS codegen. Formal: not_run. Unit-model path: 25.",
+      "elapsed_seconds": 1.236943244000031
+    },
+    "return t0[message];": {
+      "source_sha256": "b02522110321b7f278aa58b0f906eab28d5abd720db4d51dc879f8b6116ff843",
+      "original_source_sha256": "28060b7f3243a3f2bf632d4299d495bdfd3183b2183299655efad9d4c0f6146f",
+      "correctness_status": "rejected",
+      "testbench_passed": false,
+      "formal_status": "not_run",
+      "metrics": {},
+      "score": 0.0,
+      "is_baseline": false,
+      "feedback": "protected_tests: 30c7795, u32:0xad68e236, u32:0xda6fd2a0, u32:0x4366831a, u32:0x3461b38c, u32:0xb969be79, u32:0xce6e8eef, u32:0x5767df55, u32:0x2060efc3, u32:0xbe047a60, u32:0xc9034af6, u32:0x500a1b4c, u32:0x270d2bda, u32:0xb7b2364b, u32:0xc0b506dd, u32:0x59bc5767, u32:0x2ebb67f1, u32:0xb0dff252, u32:0xc7d8c2c4, u32:0x5ed1937e, u32:0x29d6a3e8, u32:0x9fb08ed5, u32:0xe8b7be43, u32:0x71beeff9, u32:0x06b9df6f, u32:0x98dd4acc, u32:0xefda7a5a, u32:0x76d32be0, u32:0x01d41b76, u32:0x916b06e7, u32:0xe66c3671, u32:0x7f6567cb, u32:0x0862575d, u32:0x9606c2fe, u32:0xe101f268, u32:0x7808a3d2, u32:0x0f0f9344, u32:0x82079eb1, u32:0xf500ae27, u32:0x6c09ff9d, u32:0x1b0ecf0b, u32:0x856a5aa8, u32:0xf26d6a3e, u32:0x6b643b84, u32:0x1c630b12, u32:0x8cdc1683, u32:0xfbdb2615, u32:0x62d277af, u32:0x15d54739, u32:0x8bb1d29a, u32:0xfcb6e20c, u32:0x65bfb3b6, u32:0x12b88320, u32:0x3fba6cad, u32:0x48bd5c3b, u32:0xd1b40d81, u32:0xa6b33d17, u32:0x38d7a8b4, u32:0x4fd09822, u32:0xd6d9c998, u32:0xa1def90e, u32:0x3161e49f, u32:0x4666d409, u32:0xdf6f85b3, u32:0xa868b525, u32:0x360c2086, u32:0x410b1010, u32:0xd80241aa, u32:0xaf05713c, u32:0x220d7cc9, u32:0x550a4c5f, u32:0xcc031de5, u32:0xbb042d73, u32:0x2560b8d0, u32:0x52678846, u32:0xcb6ed9fc, u32:0xbc69e96a, u32:0x2cd6f4fb, u32:0x5bd1c46d, u32:0xc2d895d7, u32:0xb5dfa541, u32:0x2bbb30e2, u32:0x5cbc0074, u32:0xc5b551ce, u32:0xb2b26158, u32:0x04d44c65, u32:0x73d37cf3, u32:0xeada2d49, u32:0x9ddd1ddf, u32:0x03b9887c, u32:0x74beb8ea, u32:0xedb7e950, u32:0x9ab0d9c6, u32:0x0a0fc457, u32:0x7d08f4c1, u32:0xe401a57b, u32:0x930695ed, u32:0x0d62004e, u32:0x7a6530d8, u32:0xe36c6162, u32:0x946b51f4, u32:0x19635c01, u32:0x6e646c97, u32:0xf76d3d2d, u32:0x806a0dbb, u32:0x1e0e9818, u32:0x6909a88e, u32:0xf000f934, u32:0x8707c9a2, u32:0x17b8d433, u32:0x60bfe4a5, u32:0xf9b6b51f, u32:0x8eb18589, u32:0x10d5102a, u32:0x67d220bc, u32:0xfedb7106, u32:0x89dc4190, u32:0x49662d3d, u32:0x3e611dab, u32:0xa7684c11, u32:0xd06f7c87, u32:0x4e0be924, u32:0x390cd9b2, u32:0xa0058808, u32:0xd702b89e, u32:0x47bda50f, u32:0x30ba9599, u32:0xa9b3c423, u32:0xdeb4f4b5, u32:0x40d06116, u32:0x37d75180, u32:0xaede003a, u32:0xd9d930ac, u32:0x54d13d59, u32:0x23d60dcf, u32:0xbadf5c75, u32:0xcdd86ce3, u32:0x53bcf940, u32:0x24bbc9d6, u32:0xbdb2986c, u32:0xcab5a8fa, u32:0x5a0ab56b, u32:0x2d0d85fd, u32:0xb404d447, u32:0xc303e4d1, u32:0x5d677172, u32:0x2a6041e4, u32:0xb369105e, u32:0xc46e20c8, u32:0x72080df5, u32:0x050f3d63, u32:0x9c066cd9, u32:0xeb015c4f, u32:0x7565c9ec, u32:0x0262f97a, u32:0x9b6ba8c0, u32:0xec6c9856, u32:0x7cd385c7, u32:0x0bd4b551, u32:0x92dde4eb, u32:0xe5dad47d, u32:0x7bbe41de, u32:0x0cb97148, u32:0x95b020f2, u32:0xe2b71064, u32:0x6fbf1d91, u32:0x18b82d07, u32:0x81b17cbd, u32:0xf6b64c2b, u32:0x68d2d988, u32:0x1fd5e91e, u32:0x86dcb8a4, u32:0xf1db8832, u32:0x616495a3, u32:0x1663a535, u32:0x8f6af48f, u32:0xf86dc419, u32:0x660951ba, u32:0x110e612c, u32:0x88073096, u32:0xff000000];\n0005: return t0[message];\n~~~~~~^----^ ParseError: Cannot find a definition for name: \"return\"\n0006: }\n0007: \n",
+      "elapsed_seconds": 0.005547654999872975
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "source_sha256": "695c6493be2690fa4c42e5a7054841437bd88b83e54cdae402ad4d7672928a8f",
+  "original_source_sha256": "28060b7f3243a3f2bf632d4299d495bdfd3183b2183299655efad9d4c0f6146f",
+  "correctness_status": "rejected",
+  "testbench_passed": false,
+  "formal_status": "not_run",
+  "metrics": {},
+  "score": 0.0,
+  "is_baseline": false,
+  "feedback": "protected_tests: /tmp/crc32-transfer-dec06/timing/evaluation/candidates/695c6493be2690fa4c42e5a7054841437bd88b83e54cdae402ad4d7672928a8f/protected_tests.x:4:15-4:29\n0002: import std;\n0003: fn main(message: u8) -> u32 {\n0004:     let crc = crc32_one_byte(message, u32:0xEDB88320, U32_MAX) ^ U32_MAX;\n~~~~~~~~~~~~~~~~~~~~^------------^ ParseError: Cannot find a definition for name: \"crc32_one_byte\"\n0005:     crc\n0006: }\n",
+  "elapsed_seconds": 0.004527101999883598
+}

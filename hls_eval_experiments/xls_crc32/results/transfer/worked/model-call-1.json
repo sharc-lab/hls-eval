@@ -1,0 +1,26 @@
+{
+  "call": 1,
+  "request": {
+    "model": "qwen2.5-coder:3b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Use let masks = u32[8]:[u32:0x77073096, u32:0xee0e612c, u32:0x076dc419, u32:0x0edb8832, u32:0x1db71064, u32:0x3b6e20c8, u32:0x76dc4190, u32:0xedb88320]; inside main. Return a DSLX for loop over u32:0..u32:8 with (i, acc): (u32,u32). The term to XOR is masks[i] & -(((message as u32) >> i) & u32:1). Initialize the accumulator to u32:0xd202ef8d.\nReturn only the complete DSLX implementation of fn main(message: u8) -> u32 in a fenced block. Do not include imports, tests, or unused declarations.\nOriginal candidate:\n// Copyright 2020 The XLS Authors\n//\n// Licensed under the Apache License, Version 2.0 (the \"License\");\n// you may not use this file except in compliance with the License.\n// You may obtain a copy of the License at\n//\n//      http://www.apache.org/licenses/LICENSE-2.0\n//\n// Unless required by applicable law or agreed to in writing, software\n// distributed under the License is distributed on an \"AS IS\" BASIS,\n// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n// See the License for the specific language governing permissions and\n// limitations under the License.\n\n// Performs a table-less crc32 of the input data as in Hacker's Delight:\n// https://www.hackersdelight.org/hdcodetxt/crc.c.txt (roughly flavor b)\n\nconst U32_MAX = std::unsigned_max_value<u32:32>();\n\nfn crc32_one_byte(byte: u8, polynomial: u32, crc: u32) -> u32 {\n    let crc = crc ^ (byte as u32);\n    // 8 rounds of updates.\n    for (_, crc): (u32, u32) in u32:0..u32:8 {\n        let mask = -(crc & u32:1);\n        (crc >> u32:1) ^ (polynomial & mask)\n    }(crc)\n}\n\nfn main(message: u8) -> u32 { crc32_one_byte(message, u32:0xEDB88320, U32_MAX) ^ U32_MAX }\n\n\n\nEvaluation:\n# Example 1\n## Inputs\nProtected original DSLX tests and fixed XLS settings\n\n## Generated Outputs\n### critical_path_unit_delay\n25\n\n### optimized_ir_node_count\n128\n\n### optimized_ir_operation_counts\n#### bit_slice\n40\n\n#### concat\n20\n\n#### literal\n1\n\n#### not\n25\n\n#### sign_ext\n7\n\n#### xor\n35\n\n### secondary_critical_path_estimate_ps\n360\n\n## Feedback\nPassed 1 protected DSLX tests and fixed XLS codegen. Formal: proven_equivalent. Unit-model path: 25.\n\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "num_predict": 256,
+      "temperature": 0
+    }
+  },
+  "timeout_seconds": 60,
+  "response": "```dslx\nfn main(message: u8) -> u32 {\n    let masks = u32[8]:[u32:0x77073096, u32:0xee0e612c, u32:0x076dc419, u32:0x0edb8832, u32:0x1db71064, u32:0x3b6e20c8, u32:0x76dc4190, u32:0xedb88320];\n    let mut acc = u32:0xd202ef8d;\n    for (i, acc): (u32, u32) in u32:0..u32:8 {\n        let mask = -(acc & u32:1);\n        acc = (acc >> u32:1) ^ (masks[i] & mask);\n    }\n    acc\n}\n```",
+  "done_reason": "stop",
+  "usage": {
+    "prompt_eval_count": 742,
+    "eval_count": 227,
+    "total_duration": 30523372762
+  },
+  "elapsed_seconds": 30.53048745199999
+}

@@ -1,0 +1,12 @@
+{
+  "source_sha256": "a37260f5ffce4e74371ac8193f410f75f141a14e7cd749725300a78c27f86468",
+  "original_source_sha256": "28060b7f3243a3f2bf632d4299d495bdfd3183b2183299655efad9d4c0f6146f",
+  "correctness_status": "rejected",
+  "testbench_passed": false,
+  "formal_status": "not_run",
+  "metrics": {},
+  "score": 0.0,
+  "is_baseline": false,
+  "feedback": "protected_tests: /tmp/crc32-transfer-dec06/basis/evaluation/candidates/a37260f5ffce4e74371ac8193f410f75f141a14e7cd749725300a78c27f86468/protected_tests.x:4:5-4:8\n0002: import std;\n0003: fn main(message: u8) -> u32 {\n0004:     let mut crc = U32_MAX;\n~~~~~~~~~~^-^ ParseError: `mut` and mutable bindings are not supported in DSLX\n0005:     for i in 0..8 {\n0006:         let mask = -(crc & 1);\n",
+  "elapsed_seconds": 0.005139814000131082
+}
