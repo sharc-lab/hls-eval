@@ -1,0 +1,28 @@
+{
+  "input_width": 32,
+  "eval_ir_sha256": "6e9c0f73076c4f1b9f3f0af26eafc2ed49d4afd914e0a53c6a29339d32dbffce",
+  "baseline": {
+    "sha256": "01c4f27cd4fc40f1d20ffbc8076e1d86394b40301b7722de79d35fae1faafbc0",
+    "operations": {
+      "bit_slice": 359,
+      "concat": 145,
+      "literal": 1,
+      "not": 31,
+      "sign_ext": 31,
+      "xor": 204
+    },
+    "basis_passed": 33
+  },
+  "replayed": {
+    "sha256": "4a47ae77c9013d4c8b7c5aa6422760d43130758e64b9465c2d624afac55f74f5",
+    "operations": {
+      "bit_slice": 96,
+      "concat": 1,
+      "not": 14,
+      "xor": 32,
+      "xor_reduce": 64
+    },
+    "basis_passed": 33
+  },
+  "incorrect_expected_value_rejected": true
+}

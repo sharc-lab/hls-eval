@@ -34,3 +34,42 @@ python3 -m hls_eval_experiments.xls_crc32.parity --loop-fragment \
 ```
 
 The first command rechecks the submitted source without model calls. The second makes one new local request and runs exhaustive verification on a formally equivalent proposal. Use fresh output directories. The other entry points (run.py, body_search.py, tables.py, check_repairs.py) expose their arguments through --help.
+
+## Transfer of the frozen loop
+
+Can the same 32-output-bit parity loop shorten a different computation without another model request or a hand-written list of masks? We kept the selected loop body from the one-byte trial byte-for-byte. Given a single-input, 32-output-bit optimized XLS function built entirely from affine bit operations, we evaluated the serial circuit at zero and each one-hot input. These outputs determine its constant offset and every column of its binary matrix. The adapter converted the columns to DSLX masks and supplied the initializer. It reproduced the separately computed zlib-derived candidate files exactly at all three wider CRC sizes.
+
+| Derived design | Unit path, serial → replay | XLS ASAP7 estimate, serial → replay | XLS raw-IR equivalence |
+| --- | --- | --- | --- |
+| CRC32, 2 bytes | 50 → 5 | 752 → 206 ps | Proven |
+| CRC32, 4 bytes | 98 → 5 | 1,536 → 255 ps | 60 s timeout |
+| CRC32, 8 bytes | 194 → 5 | 3,104 → 332 ps | 60 s timeout |
+| Fixed-tap LFSR, 1 step | 3 → 4 | 94 → 123 ps | Proven |
+| Fixed-tap LFSR, 8 steps | 10 → 4 | 752 → 181 ps | Proven |
+
+The CRC references apply the pinned one-byte update in little-endian byte order, starting and ending with the usual complement. The shift-register references instantiate the pinned XLS `lfsr.x` implementation with a 32-bit state and tap mask `0x80200003`. Each row compares implementations of the same function under the same single-stage XLS settings. These are derived cases from two design families. All five replays use one previously generated loop and zero new model calls. One LFSR step was already short enough that the rewrite made both estimates worse.
+
+**Correctness.** On two bytes, XLS executed both optimized circuits against zlib on all 65,536 inputs. At all three CRC widths, the checker restricted each optimized circuit to operations that are affine over GF(2), then executed both against zlib on zero and every one-hot input. Two affine maps that agree on those inputs agree everywhere. The checker rejected an intentionally wrong expected value at each width. The separate raw-IR timeouts remain recorded. A nonlinear control that looks like the identity on every basis input produced a different value at input 3. The opcode check refused to infer a rewrite for it.
+
+The per-design results, generated sources, compiler metrics, and checks are under [widths](results/widths) and [inferred](results/inferred). Only optimized IR in the supported subset is eligible for automatic recovery. XLS timing estimates here do not establish FPGA frequency, area, or throughput.
+
+```bash
+export PYTHONPATH=/workspace/vendor/gepa/src
+xls=/home/xls-developer/xls
+python3 -m hls_eval_experiments.xls_crc32.width_transfer --xls-root "$xls" --output /tmp/crc-widths
+python3 -m hls_eval_experiments.xls_crc32.verify_widths --xls-root "$xls" --output /tmp/crc-widths
+python3 -m hls_eval_experiments.xls_crc32.infer_masks --xls-root "$xls" --width-results /tmp/crc-widths --output /tmp/crc-inference
+```
+
+## How much prompt guidance was needed?
+
+Three one-call runs used the same model, temperature, 256-token cap, evaluator, masks, and initializer. Only the prompt varied. The interface-only and algorithm-description responses reached the token limit. The worked example reproduced the original winning loop and passed the exhaustive byte check. Two follow-up prompts added a syntax example for an unrelated sum. Both returned a candidate, and DSLX rejected both at parsing. This small comparison measures behavior under this cap. It cannot estimate general success rates. The five transcripts and evaluator outcomes are under [matched](results/matched).
+
+```bash
+for guidance in interface algorithm worked interface-syntax algorithm-syntax; do
+  python3 -m hls_eval_experiments.xls_crc32.parity --loop-fragment --fragment-guidance "$guidance" \
+    --xls-root "$xls" --output "/tmp/crc-guidance-$guidance"
+done
+```
+
+Three manual controls used only the input bits on which each output depends. Direct parity gave a unit path of 5 and 161 ps. One-bit array lookups gave 4 and 380 ps. Packed bit lookups gave 4 and 323 ps. Each passed raw-IR equivalence and all 256 zlib checks. The two lookup forms improved the unit score over parity while increasing the technology-based estimate. Reproduce with `python3 -m hls_eval_experiments.xls_crc32.bit_support --xls-root "$xls" --output /tmp/crc-support`. See the [control records](results/support).

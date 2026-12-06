@@ -19,7 +19,12 @@ def main():
     parser.add_argument("--example-expression", action="store_true", help="Provide a worked DSLX expression in the fixed loop")
     parser.add_argument("--named-inputs", action="store_true", help="Bind operands explicitly in the parity loop")
     parser.add_argument("--loop-fragment", action="store_true", help="Supply the initializer after a generated loop")
+    parser.add_argument("--fragment-guidance",
+                        choices=("worked", "algorithm", "interface", "algorithm-syntax", "interface-syntax"),
+                        default="worked")
     args = parser.parse_args()
+    if args.fragment_guidance != "worked" and not args.loop_fragment:
+        parser.error("--fragment-guidance requires --loop-fragment")
     out = args.output
     out.mkdir(parents=True, exist_ok=False)
     ev = XLSGepaEvaluator(HERE/"crc32.x", args.xls_root, out/"evaluation", XLSGepaConfig(top="main"))
@@ -79,6 +84,21 @@ def main():
                   "the DSLX expression for parity, xor_reduce(message & masks[j]). Return only the "
                   "loop through its closing brace inside one fenced block. The caller appends (base). "
                   "\n<curr_param>\n<side_info>")
+        if args.fragment_guidance != "worked":
+            instructions = ("The function supplies message:u8, masks:u8[32], and base:u32. "
+                            "Return a DSLX for loop through its closing brace in one fenced block. "
+                            "The caller appends the initializer (base). ")
+            if args.fragment_guidance.startswith("algorithm"):
+                instructions += ("For each j, take the parity of message AND masks[j], widen the "
+                                 "bit, shift it into position j, and XOR it into the accumulator. ")
+            else:
+                instructions += ("Implement the one-byte CRC32 update. Each masks[j] selects the "
+                                 "input bits contributing to output bit j. ")
+            if args.fragment_guidance.endswith("-syntax"):
+                instructions += ("For syntax only, a different task sums four array elements using "
+                                 "for (k, acc): (u32, u32) in u32:0..u32:4 { acc + data[k] }. "
+                                 "Use the variables supplied for CRC. Output the fragment only. ")
+            prompt = instructions + "\n<curr_param>\n<side_info>"
     seed = SEED
     if args.repair:
         import json
