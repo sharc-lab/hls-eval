@@ -1,0 +1,35 @@
+fn main(message: u64) -> u32 {
+    let bit_0 = xor_reduce(message & u64:347060704783322714);
+    let bit_1 = xor_reduce(message & u64:694121409566645429);
+    let bit_2 = xor_reduce(message & u64:1388242819133290859);
+    let bit_3 = xor_reduce(message & u64:2776485638266581719);
+    let bit_4 = xor_reduce(message & u64:5552971276533163439);
+    let bit_5 = xor_reduce(message & u64:11105942553066326878);
+    let bit_6 = xor_reduce(message & u64:3499708184972024038);
+    let bit_7 = xor_reduce(message & u64:6999416369944048077);
+    let bit_8 = xor_reduce(message & u64:13998832739888096154);
+    let bit_9 = xor_reduce(message & u64:9248900176752249198);
+    let bit_10 = xor_reduce(message & u64:316486404234304646);
+    let bit_11 = xor_reduce(message & u64:632972808468609292);
+    let bit_12 = xor_reduce(message & u64:1265945616937218584);
+    let bit_13 = xor_reduce(message & u64:2531891233874437168);
+    let bit_14 = xor_reduce(message & u64:5063782467748874336);
+    let bit_15 = xor_reduce(message & u64:10127564935497748672);
+    let bit_16 = xor_reduce(message & u64:2146436442095382490);
+    let bit_17 = xor_reduce(message & u64:4292872884190764981);
+    let bit_18 = xor_reduce(message & u64:8585745768381529962);
+    let bit_19 = xor_reduce(message & u64:17171491536763059925);
+    let bit_20 = xor_reduce(message & u64:15585771908440634352);
+    let bit_21 = xor_reduce(message & u64:12990228701795854779);
+    let bit_22 = xor_reduce(message & u64:7808152708990049580);
+    let bit_23 = xor_reduce(message & u64:15616305417980099161);
+    let bit_24 = xor_reduce(message & u64:13087891305134504680);
+    let bit_25 = xor_reduce(message & u64:8039503978669882250);
+    let bit_26 = xor_reduce(message & u64:16079007957339764501);
+    let bit_27 = xor_reduce(message & u64:13445840590978654321);
+    let bit_28 = xor_reduce(message & u64:8206526442675375800);
+    let bit_29 = xor_reduce(message & u64:16413052885350751600);
+    let bit_30 = xor_reduce(message & u64:14077338296301352123);
+    let bit_31 = xor_reduce(message & u64:9396902389246437165);
+    (bit_31 ++ bit_30 ++ bit_29 ++ bit_28 ++ bit_27 ++ bit_26 ++ bit_25 ++ bit_24 ++ bit_23 ++ bit_22 ++ bit_21 ++ bit_20 ++ bit_19 ++ bit_18 ++ bit_17 ++ bit_16 ++ bit_15 ++ bit_14 ++ bit_13 ++ bit_12 ++ bit_11 ++ bit_10 ++ bit_9 ++ bit_8 ++ bit_7 ++ bit_6 ++ bit_5 ++ bit_4 ++ bit_3 ++ bit_2 ++ bit_1 ++ bit_0) ^ u32:1696784233
+}

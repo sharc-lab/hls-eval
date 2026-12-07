@@ -59,7 +59,10 @@ xls=/home/xls-developer/xls
 python3 -m hls_eval_experiments.xls_crc32.width_transfer --xls-root "$xls" --output /tmp/crc-widths
 python3 -m hls_eval_experiments.xls_crc32.verify_widths --xls-root "$xls" --output /tmp/crc-widths
 python3 -m hls_eval_experiments.xls_crc32.infer_masks --xls-root "$xls" --width-results /tmp/crc-widths --output /tmp/crc-inference
+python3 -m hls_eval_experiments.xls_crc32.compare_emitter --xls-root "$xls" --width-results /tmp/crc-widths --inference-results /tmp/crc-inference --output /tmp/crc-emitter
 ```
+
+**Equal-information control.** Given exactly the same inferred masks, a deterministic emitter wrote one parity expression per output bit. It matched the frozen model loop on both delay estimates in all five transfer cases. The evidence attributes the timing gain to the affine reformulation. The study found no incremental timing advantage for the model-written loop over this emitter. A fresh replay of the committed eight-step LFSR source independently reproduced the formal verdict, unit path of 4, and 181 ps estimate. See the [five controls](results/emitter) and [independent replay](results/inferred/lfsr-8/independent.json).
 
 ## How much prompt guidance was needed?
 

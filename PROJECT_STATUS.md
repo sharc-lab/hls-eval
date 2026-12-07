@@ -47,4 +47,6 @@ Three guided GEPA proposals composed to give a formally equivalent unit path of 
 
 ## December 6 CRC and shift-register transfer
 
+An equal-information deterministic emitter matched the model loop on both timing estimates in all five transfer cases. The eight-step LFSR result also reproduced from the saved candidate and reference in a fresh evaluation directory.
+
 The one-byte CRC result reproduced with the worked prompt. With the selected loop frozen, automatic mask inference reproduced the wider CRC implementations and transferred to a second family, the fixed-tap XLS shift register. The eight-step LFSR passed raw-IR equivalence and improved the XLS ASAP7 estimate from 752 to 181 ps. One step regressed from 94 to 123 ps. The [experiment report](hls_eval_experiments/xls_crc32/README.md) includes the comparison budget, estimated delays, the distinct raw- and optimized-IR checks, and reproduction commands. A useful next comparison is a held-out design chosen before inspecting its baseline timing.
