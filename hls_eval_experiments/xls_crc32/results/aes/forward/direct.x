@@ -1,0 +1,35 @@
+fn main(message: u32) -> u32 {
+    let bit_0 = xor_reduce(message & u32:2164326784);
+    let bit_1 = xor_reduce(message & u32:2197947009);
+    let bit_2 = xor_reduce(message & u32:100926466);
+    let bit_3 = xor_reduce(message & u32:2349336708);
+    let bit_4 = xor_reduce(message & u32:2551189640);
+    let bit_5 = xor_reduce(message & u32:807411728);
+    let bit_6 = xor_reduce(message & u32:1614823456);
+    let bit_7 = xor_reduce(message & u32:3229646912);
+    let bit_8 = xor_reduce(message & u32:16875649);
+    let bit_9 = xor_reduce(message & u32:33718659);
+    let bit_10 = xor_reduce(message & u32:67371526);
+    let bit_11 = xor_reduce(message & u32:134775948);
+    let bit_12 = xor_reduce(message & u32:269519000);
+    let bit_13 = xor_reduce(message & u32:538972208);
+    let bit_14 = xor_reduce(message & u32:1077944416);
+    let bit_15 = xor_reduce(message & u32:2155888832);
+    let bit_16 = xor_reduce(message & u32:25198849);
+    let bit_17 = xor_reduce(message & u32:42042114);
+    let bit_18 = xor_reduce(message & u32:67241476);
+    let bit_19 = xor_reduce(message & u32:142904328);
+    let bit_20 = xor_reduce(message & u32:277387280);
+    let bit_21 = xor_reduce(message & u32:537931808);
+    let bit_22 = xor_reduce(message & u32:1075863616);
+    let bit_23 = xor_reduce(message & u32:2151727232);
+    let bit_24 = xor_reduce(message & u32:2155938049);
+    let bit_25 = xor_reduce(message & u32:2172846594);
+    let bit_26 = xor_reduce(message & u32:33948676);
+    let bit_27 = xor_reduce(message & u32:2223769608);
+    let bit_28 = xor_reduce(message & u32:2291666960);
+    let bit_29 = xor_reduce(message & u32:271589408);
+    let bit_30 = xor_reduce(message & u32:543178816);
+    let bit_31 = xor_reduce(message & u32:1086357632);
+    (bit_31 ++ bit_30 ++ bit_29 ++ bit_28 ++ bit_27 ++ bit_26 ++ bit_25 ++ bit_24 ++ bit_23 ++ bit_22 ++ bit_21 ++ bit_20 ++ bit_19 ++ bit_18 ++ bit_17 ++ bit_16 ++ bit_15 ++ bit_14 ++ bit_13 ++ bit_12 ++ bit_11 ++ bit_10 ++ bit_9 ++ bit_8 ++ bit_7 ++ bit_6 ++ bit_5 ++ bit_4 ++ bit_3 ++ bit_2 ++ bit_1 ++ bit_0) ^ u32:0
+}

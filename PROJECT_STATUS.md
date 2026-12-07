@@ -1,5 +1,9 @@
 # XLS/GEPA project status
 
+## December 7 AES column experiment
+
+The CRC loop transferred to AES MixColumns. Forward unit path fell from 7 to 4 with raw-IR equivalence. Inverse XLS ASAP7 delay fell from 516 to 265 ps with the same configured score. Deterministic parity code matched the frozen loop. The [study](hls_eval_experiments/xls_crc32/results/aes/README.md) records comparator results and new raw-IR evidence for inverse AES and the wider CRC cases.
+
 Updated 2026-11-26. Destination: `sharc-lab/hls-eval`. HLSFactory supplies pinned DSLX designs only.
 
 ## Third design: prefix sum

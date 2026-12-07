@@ -1,0 +1,46 @@
+{
+  "calls": 1,
+  "selected": {
+    "body": "original serial CRC"
+  },
+  "forward": {
+    "original serial CRC": {
+      "source_sha256": "a9c75ba398e1d0b13192c338a1e838097e787989c3eab229e48351aadf4583ed",
+      "original_source_sha256": "e591ed2b19bedfa709fb0d8692f11153cee19e71c5b63ea59bc08d477bd6826b",
+      "correctness_status": "passed_testbench",
+      "testbench_passed": true,
+      "formal_status": "not_run",
+      "metrics": {
+        "critical_path_unit_delay": 7,
+        "optimized_ir_node_count": 70,
+        "optimized_ir_operation_counts": {
+          "and": 8,
+          "bit_slice": 24,
+          "concat": 9,
+          "literal": 9,
+          "sign_ext": 8,
+          "xor": 12
+        },
+        "secondary_critical_path_estimate_ps": 198
+      },
+      "score": 0.125,
+      "is_baseline": true,
+      "ir_signature": "(message:bits[32])->bits[32]",
+      "feedback": "Passed 1 protected DSLX tests and fixed XLS codegen. Formal: not_run. Unit-model path: 7.",
+      "elapsed_seconds": 0.07531062300000713
+    },
+    "fn fn_twice(x: u8) -> u8 {\n    let v = x;\n    let u32_value = u32:1;\n    let u8_value = u8:0;\n    let u8_value_128 = u8:128;\n    let u8_value_1d = u8:0x1d;\n    let u8_value_1b = u8:0x1b;\n\n    let result = (v << u32_value) ^ (if v >= u8_value_128 { u8_value_1d } else { u8_value });\n    result\n}": {
+      "source_sha256": "44996841f5370b53f716a13006f7a4e46d4097dc14cab26d3141bd4ea441bb38",
+      "original_source_sha256": "e591ed2b19bedfa709fb0d8692f11153cee19e71c5b63ea59bc08d477bd6826b",
+      "correctness_status": "rejected",
+      "testbench_passed": false,
+      "formal_status": "not_run",
+      "metrics": {},
+      "score": 0.0,
+      "is_baseline": false,
+      "feedback": "protected_tests: /tmp/aes-whole-dec7/forward/evaluation/candidates/44996841f5370b53f716a13006f7a4e46d4097dc14cab26d3141bd4ea441bb38/protected_tests.x:18:29-18:34\n0016:     let a3 = message[0+:u8];\n0017:     let total = (a0 ^ a1) ^ (a2 ^ a3);\n0018:     let b0 = (total ^ a0) ^ twice(a0 ^ a1);\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^---^ ParseError: Cannot find a definition for name: \"twice\"\n0019:     let b1 = (total ^ a1) ^ twice(a1 ^ a2);\n0020:     let b2 = (total ^ a2) ^ twice(a2 ^ a3);\n",
+      "elapsed_seconds": 0.006026170999916758
+    }
+  },
+  "inverse": {}
+}

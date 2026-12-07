@@ -1,0 +1,46 @@
+{
+  "calls": 1,
+  "selected": {
+    "body": "original serial CRC"
+  },
+  "forward": {
+    "original serial CRC": {
+      "source_sha256": "a9c75ba398e1d0b13192c338a1e838097e787989c3eab229e48351aadf4583ed",
+      "original_source_sha256": "e591ed2b19bedfa709fb0d8692f11153cee19e71c5b63ea59bc08d477bd6826b",
+      "correctness_status": "passed_testbench",
+      "testbench_passed": true,
+      "formal_status": "not_run",
+      "metrics": {
+        "critical_path_unit_delay": 7,
+        "optimized_ir_node_count": 70,
+        "optimized_ir_operation_counts": {
+          "and": 8,
+          "bit_slice": 24,
+          "concat": 9,
+          "literal": 9,
+          "sign_ext": 8,
+          "xor": 12
+        },
+        "secondary_critical_path_estimate_ps": 198
+      },
+      "score": 0.125,
+      "is_baseline": true,
+      "ir_signature": "(message:bits[32])->bits[32]",
+      "feedback": "Passed 1 protected DSLX tests and fixed XLS codegen. Formal: not_run. Unit-model path: 7.",
+      "elapsed_seconds": 0.09569845400000077
+    },
+    "fn twice(x: u8) -> u8 {\n    let high_bit_set = x & 0x80 != 0;\n    let shifted_left = x << 1;\n    let result = if high_bit_set { shifted_left ^ 0x1b } else { shifted_left };\n    result\n}": {
+      "source_sha256": "c7fc1817df804f8578a262b157d60e09c0b7ca3c6347c5e60a8a50e99faa134f",
+      "original_source_sha256": "e591ed2b19bedfa709fb0d8692f11153cee19e71c5b63ea59bc08d477bd6826b",
+      "correctness_status": "rejected",
+      "testbench_passed": false,
+      "formal_status": "not_run",
+      "metrics": {},
+      "score": 0.0,
+      "is_baseline": false,
+      "feedback": "protected_tests: /tmp/aes-search-dec7/forward/evaluation/candidates/c7fc1817df804f8578a262b157d60e09c0b7ca3c6347c5e60a8a50e99faa134f/protected_tests.x:2:1-2:3\n0001: fn twice(x: u8) -> u8 {\n0002: fn twice(x: u8) -> u8 {\n~~~~~~^^ ParseError: Expected start of an expression; got: keyword:fn\n0003:     let high_bit_set = x & 0x80 != 0;\n0004:     let shifted_left = x << 1;\n",
+      "elapsed_seconds": 0.01587752900002215
+    }
+  },
+  "inverse": {}
+}

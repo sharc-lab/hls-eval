@@ -1,5 +1,7 @@
 # One-byte CRC32 under fixed XLS settings
 
+The [follow-up AES column experiment](results/aes/README.md) evaluates the frozen loop on another family and includes raw-IR certificates for the wider CRC replays.
+
 The upstream design performs eight dependent CRC updates. For an eight-bit input the function is affine over XOR. We derived the offset and basis constants from Python zlib and checked the construction on all 256 bytes. The successful GEPA trial asked Qwen2.5-Coder 3B to write a DSLX loop using parity masks. The adapter supplied the masks and loop initializer. The prompt supplied a worked loop pattern and the parity expression. The accepted response is preserved verbatim in results/fragment/model-call-1.json.
 
 | Implementation | Unit path | Configured score | ASAP7 estimate |

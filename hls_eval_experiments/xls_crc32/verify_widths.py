@@ -22,16 +22,48 @@ def affine_ops(ir, width):
     if not re.fullmatch(rf"top fn \w+\(message: bits\[{width}\] id=\d+\) -> bits\[32\] \{{", lines[start]):
         raise ValueError("Unexpected top signature")
     counts = Counter()
+    constants = set()
+    widths = {"message": width}
+    tables = {}
     returned = False
     for line in lines[start + 1:]:
         if line == "}":
             if not returned:
                 raise ValueError("Missing return")
             return dict(sorted(counts.items()))
-        node = re.fullmatch(r"  (ret )?[\w.]+: bits\[\d+\] = (\w+)\(.*\)", line)
-        if returned or not node or node[2] not in AFFINE_OPS:
+        node = re.fullmatch(r"  (ret )?([\w.]+): bits\[(\d+)\](?:\[(\d+)\])? = (\w+)\((.*)\)", line)
+        if returned or not node:
             raise ValueError(f"Unsupported IR node: {line}")
-        counts[node[2]] += 1
+        _, name, bits, size, op, args = node.groups()
+        if size:
+            literal = re.fullmatch(r"value=\[([0-9, ]+)\], id=.*", args)
+            if op != "literal" or not literal:
+                raise ValueError(f"Unsupported IR node: {line}")
+            values = [int(v) for v in literal[1].split(",")]
+            n = len(values)
+            if n != int(size) or n < 2 or n & (n - 1):
+                raise ValueError("Expected a full power-of-two lookup table")
+            # Each coefficient is determined by a basis entry. Validate every
+            # other entry through the recurrence obtained by clearing its low bit.
+            if any(values[i] != values[i & (i - 1)] ^ values[i & -i] ^ values[0]
+                   for i in range(1, n)):
+                raise ValueError(f"Non-affine table: {name}")
+            tables[name] = n
+        elif op == "array_index":
+            index = re.fullmatch(r"([\w.]+), indices=\[([\w.]+)\], (?:assumed_in_bounds=(?:true|false), )?id=.*", args)
+            if not index or index[1] not in tables or widths.get(index[2]) != tables[index[1]].bit_length()-1:
+                raise ValueError(f"Unsupported IR node: {line}")
+        elif op == "and":
+            operands = args.split(", id=", 1)[0].split(", ")
+            if len(operands) != 2 or not constants.intersection(operands):
+                raise ValueError(f"Unsupported IR node: {line}")
+        elif op not in AFFINE_OPS:
+            raise ValueError(f"Unsupported IR node: {line}")
+        if not size:
+            widths[name] = int(bits)
+            if op == "literal":
+                constants.add(name)
+        counts[op] += 1
         returned = bool(node[1])
     raise ValueError("Unterminated function")
 

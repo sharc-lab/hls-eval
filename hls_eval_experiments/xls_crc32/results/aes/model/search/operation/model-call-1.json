@@ -1,0 +1,26 @@
+{
+  "call": 1,
+  "request": {
+    "model": "qwen2.5-coder:3b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Implement AES xtime (multiply an unsigned byte by 2 in GF(256) modulo 0x11b). The function is fn twice(x: u8) -> u8. Return only its body in a fenced block. No function or tests.\noriginal serial CRC\n# Example 1\n## Feedback\nPassed 1 protected DSLX tests and fixed XLS codegen. Formal: not_run. Unit-model path: 7.\n\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "num_predict": 256,
+      "temperature": 0
+    }
+  },
+  "timeout_seconds": 60,
+  "response": "```\nfn twice(x: u8) -> u8 {\n    (x << 1) ^ (x >> 7)\n}\n```",
+  "done_reason": "stop",
+  "usage": {
+    "prompt_eval_count": 122,
+    "eval_count": 30,
+    "total_duration": 13172032444
+  },
+  "elapsed_seconds": 13.191577857000027
+}
