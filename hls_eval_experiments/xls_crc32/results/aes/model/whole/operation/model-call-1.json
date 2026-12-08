@@ -1,0 +1,26 @@
+{
+  "call": 1,
+  "request": {
+    "model": "qwen2.5-coder:3b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Implement AES xtime (multiply an unsigned byte by 2 in GF(256) modulo 0x11b). Return the entire DSLX fn twice(x: u8) -> u8, inside one fenced block. Use DSLX typed values.\noriginal serial CRC\n# Example 1\n## Feedback\nPassed 1 protected DSLX tests and fixed XLS codegen. Formal: not_run. Unit-model path: 7.\n\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "num_predict": 256,
+      "temperature": 0
+    }
+  },
+  "timeout_seconds": 60,
+  "response": "```dslx\nfn xtime(x: u8) -> u8 {\n    let x = x as u32;\n    let result = x << 1;\n    if result & 0x100 != 0 {\n        result ^ 0x11b\n    } else {\n        result\n    }\n}\n```",
+  "done_reason": "stop",
+  "usage": {
+    "prompt_eval_count": 121,
+    "eval_count": 71,
+    "total_duration": 5294902836
+  },
+  "elapsed_seconds": 5.308055170999978
+}

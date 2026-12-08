@@ -1,5 +1,9 @@
 # XLS/GEPA project status
 
+## December 7 AES column experiment
+
+The CRC loop transferred to AES MixColumns. Forward unit path fell from 7 to 4 with raw-IR equivalence. Inverse XLS ASAP7 delay fell from 516 to 265 ps with the same configured score. Deterministic parity code matched the frozen loop. The [study](hls_eval_experiments/xls_crc32/results/aes/README.md) records comparator results and new raw-IR evidence for inverse AES and the wider CRC cases.
+
 Updated 2026-11-26. Destination: `sharc-lab/hls-eval`. HLSFactory supplies pinned DSLX designs only.
 
 ## Third design: prefix sum
@@ -44,3 +48,9 @@ Review the focused third-design PR against PR #12's integration branch. Do not m
 ## December 5 guided IDCT result
 
 Three guided GEPA proposals composed to give a formally equivalent unit path of 36 (original 40, score gain 10.81%). Independent replay reproduced 8132 ps versus 8488 ps on the fixed secondary XLS estimate. The deterministic row transfer matched the prior path-35 control. See [the report and reproducible commands](hls_eval_experiments/xls_gepa_idct/guided_idct_dec05/README.md) for all 13 model trials and 45 control runs. The results extend the experiment in draft PR #18. Next test the paired-edit policy on a separate pinned design.
+
+## December 6 CRC and shift-register transfer
+
+An equal-information deterministic emitter matched the model loop on both timing estimates in all five transfer cases. The eight-step LFSR result also reproduced from the saved candidate and reference in a fresh evaluation directory.
+
+The one-byte CRC result reproduced with the worked prompt. With the selected loop frozen, automatic mask inference reproduced the wider CRC implementations and transferred to a second family, the fixed-tap XLS shift register. The eight-step LFSR passed raw-IR equivalence and improved the XLS ASAP7 estimate from 752 to 181 ps. One step regressed from 94 to 123 ps. The [experiment report](hls_eval_experiments/xls_crc32/README.md) includes the comparison budget, estimated delays, the distinct raw- and optimized-IR checks, and reproduction commands. A useful next comparison is a held-out design chosen before inspecting its baseline timing.

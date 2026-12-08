@@ -1,0 +1,12 @@
+{
+  "source_sha256": "c4f2d32ee7e4f68aa8516cabe4a4bc2396ae0a423cfbd34d4453af949ecd6347",
+  "original_source_sha256": "28060b7f3243a3f2bf632d4299d495bdfd3183b2183299655efad9d4c0f6146f",
+  "correctness_status": "rejected",
+  "testbench_passed": false,
+  "formal_status": "not_run",
+  "metrics": {},
+  "score": 0.0,
+  "is_baseline": false,
+  "feedback": "protected_tests: /tmp/crc32-transfer-dec06/worked/evaluation/candidates/c4f2d32ee7e4f68aa8516cabe4a4bc2396ae0a423cfbd34d4453af949ecd6347/protected_tests.x:5:5-5:8\n0003: fn main(message: u8) -> u32 {\n0004:     let masks = u32[8]:[u32:0x77073096, u32:0xee0e612c, u32:0x076dc419, u32:0x0edb8832, u32:0x1db71064, u32:0x3b6e20c8, u32:0x76dc4190, u32:0xedb88320];\n0005:     let mut acc = u32:0xd202ef8d;\n~~~~~~~~~~^-^ ParseError: `mut` and mutable bindings are not supported in DSLX\n0006:     for (i, acc): (u32, u32) in u32:0..u32:8 {\n0007:         let mask = -(acc & u32:1);\n",
+  "elapsed_seconds": 0.007775882000032652
+}

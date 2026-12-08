@@ -1,0 +1,26 @@
+{
+  "call": 1,
+  "request": {
+    "model": "qwen2.5-coder:3b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Two precomputed tables t0 and t4 each have 16 u32 entries. XOR the lookup for the low nibble of message in t0 with the lookup for the high nibble in t4. DSLX slice syntax: value[start+:u4]. Return only the DSLX return expression in one fenced code block. No function or declarations. message is u8.\noriginal serial CRC\n# Example 1\n## Feedback\nPassed 1 protected DSLX tests and fixed XLS codegen. Formal: not_run. Unit-model path: 25.\n\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "num_predict": 256,
+      "temperature": 0
+    }
+  },
+  "timeout_seconds": 60,
+  "response": "```dslx\nlet low_nibble = message[0:4];\nlet high_nibble = message[4:8];\nlet result = t0[low_nibble] ^ t4[high_nibble];\n```",
+  "done_reason": "stop",
+  "usage": {
+    "prompt_eval_count": 146,
+    "eval_count": 46,
+    "total_duration": 4722667114
+  },
+  "elapsed_seconds": 4.7627334819999305
+}

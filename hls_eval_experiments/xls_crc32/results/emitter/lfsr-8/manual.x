@@ -1,0 +1,35 @@
+fn main(message: u32) -> u32 {
+    let bit_0 = xor_reduce(message & u32:3677798402);
+    let bit_1 = xor_reduce(message & u32:3056435203);
+    let bit_2 = xor_reduce(message & u32:1813708801);
+    let bit_3 = xor_reduce(message & u32:3627417602);
+    let bit_4 = xor_reduce(message & u32:2955673603);
+    let bit_5 = xor_reduce(message & u32:1612185601);
+    let bit_6 = xor_reduce(message & u32:3224371202);
+    let bit_7 = xor_reduce(message & u32:2149580803);
+    let bit_8 = xor_reduce(message & u32:1);
+    let bit_9 = xor_reduce(message & u32:2);
+    let bit_10 = xor_reduce(message & u32:4);
+    let bit_11 = xor_reduce(message & u32:8);
+    let bit_12 = xor_reduce(message & u32:16);
+    let bit_13 = xor_reduce(message & u32:32);
+    let bit_14 = xor_reduce(message & u32:64);
+    let bit_15 = xor_reduce(message & u32:128);
+    let bit_16 = xor_reduce(message & u32:256);
+    let bit_17 = xor_reduce(message & u32:512);
+    let bit_18 = xor_reduce(message & u32:1024);
+    let bit_19 = xor_reduce(message & u32:2048);
+    let bit_20 = xor_reduce(message & u32:4096);
+    let bit_21 = xor_reduce(message & u32:8192);
+    let bit_22 = xor_reduce(message & u32:16384);
+    let bit_23 = xor_reduce(message & u32:32768);
+    let bit_24 = xor_reduce(message & u32:65536);
+    let bit_25 = xor_reduce(message & u32:131072);
+    let bit_26 = xor_reduce(message & u32:262144);
+    let bit_27 = xor_reduce(message & u32:524288);
+    let bit_28 = xor_reduce(message & u32:1048576);
+    let bit_29 = xor_reduce(message & u32:2097152);
+    let bit_30 = xor_reduce(message & u32:4194304);
+    let bit_31 = xor_reduce(message & u32:8388608);
+    (bit_31 ++ bit_30 ++ bit_29 ++ bit_28 ++ bit_27 ++ bit_26 ++ bit_25 ++ bit_24 ++ bit_23 ++ bit_22 ++ bit_21 ++ bit_20 ++ bit_19 ++ bit_18 ++ bit_17 ++ bit_16 ++ bit_15 ++ bit_14 ++ bit_13 ++ bit_12 ++ bit_11 ++ bit_10 ++ bit_9 ++ bit_8 ++ bit_7 ++ bit_6 ++ bit_5 ++ bit_4 ++ bit_3 ++ bit_2 ++ bit_1 ++ bit_0) ^ u32:0
+}

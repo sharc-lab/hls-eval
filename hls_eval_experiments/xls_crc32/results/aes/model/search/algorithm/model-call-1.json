@@ -1,0 +1,26 @@
+{
+  "call": 1,
+  "request": {
+    "model": "qwen2.5-coder:3b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Shift x left by one and XOR with 0x1b when its original high bit was set. Use typed DSLX constants and return an unsigned 8-bit value. The function is fn twice(x: u8) -> u8. Return only its body in a fenced block. No function or tests.\noriginal serial CRC\n# Example 1\n## Feedback\nPassed 1 protected DSLX tests and fixed XLS codegen. Formal: not_run. Unit-model path: 7.\n\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "num_predict": 256,
+      "temperature": 0
+    }
+  },
+  "timeout_seconds": 60,
+  "response": "```\nfn twice(x: u8) -> u8 {\n    let high_bit_set = x & 0x80 != 0;\n    let shifted_left = x << 1;\n    let result = if high_bit_set { shifted_left ^ 0x1b } else { shifted_left };\n    result\n}\n```",
+  "done_reason": "stop",
+  "usage": {
+    "prompt_eval_count": 130,
+    "eval_count": 69,
+    "total_duration": 11347581608
+  },
+  "elapsed_seconds": 11.360377878999998
+}

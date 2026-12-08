@@ -1,0 +1,46 @@
+{
+  "selected": {
+    "body": "original serial CRC"
+  },
+  "calls": 1,
+  "header": "fn main(message: u8) -> u32 {\n    let masks = u32[8]:[u32:0x77073096, u32:0xee0e612c, u32:0x076dc419, u32:0x0edb8832, u32:0x1db71064, u32:0x3b6e20c8, u32:0x76dc4190, u32:0xedb88320];\n    let base = u32:0xd202ef8d;\n",
+  "candidates": {
+    "original serial CRC": {
+      "source_sha256": "2a586cebb7edaf5c1ee41a49b9c00c5ba36e12e305e92f1f54f821014e0dc2cc",
+      "original_source_sha256": "28060b7f3243a3f2bf632d4299d495bdfd3183b2183299655efad9d4c0f6146f",
+      "correctness_status": "passed_testbench",
+      "testbench_passed": true,
+      "formal_status": "not_run",
+      "metrics": {
+        "critical_path_unit_delay": 25,
+        "optimized_ir_node_count": 128,
+        "optimized_ir_operation_counts": {
+          "bit_slice": 40,
+          "concat": 20,
+          "literal": 1,
+          "not": 25,
+          "sign_ext": 7,
+          "xor": 35
+        },
+        "secondary_critical_path_estimate_ps": 360
+      },
+      "score": 0.038461538461538464,
+      "is_baseline": true,
+      "ir_signature": "(message:bits[8])->bits[32]",
+      "feedback": "Passed 1 protected DSLX tests and fixed XLS codegen. Formal: not_run. Unit-model path: 25.",
+      "elapsed_seconds": 1.1250784520000252
+    },
+    "for (i, acc): (u32, u32) in u32:0..u32:8 {\n    acc | if (((message as u32) >> i) & u32:1) == u32:1 { masks[i] } else { u32:0 }\n}(base)": {
+      "source_sha256": "1c3d1e3f1807cda3d5d0df8810194196f6049cf1cce97465eb3b7f0ef7a67993",
+      "original_source_sha256": "28060b7f3243a3f2bf632d4299d495bdfd3183b2183299655efad9d4c0f6146f",
+      "correctness_status": "rejected",
+      "testbench_passed": false,
+      "formal_status": "not_run",
+      "metrics": {},
+      "score": 0.0,
+      "is_baseline": false,
+      "feedback": "protected_tests: [ RUN UNITTEST  ] crc32_one_char\n/tmp/crc32-body-dec06/example/evaluation/candidates/1c3d1e3f1807cda3d5d0df8810194196f6049cf1cce97465eb3b7f0ef7a67993/protected_tests.x:13:32-13:59\n0011: \n0012: #[test]\n0013: fn crc32_one_char() { assert_eq(u32:0x83DCEFB7, main('1')) }\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^-------------------------^ FailureError: The program being interpreted failed!\n  lhs: u32:0x83dc_efb7\n  rhs: u32:0xffff_ffff\n  were not equal\n[        FAILED ] crc32_one_char\n[===============] 1 test(s) ran; 1 failed; 0 skipped.\n",
+      "elapsed_seconds": 0.416121480999891
+    }
+  }
+}

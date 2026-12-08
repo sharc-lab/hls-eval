@@ -1,0 +1,46 @@
+{
+  "calls": 1,
+  "selected": {
+    "body": "original serial CRC"
+  },
+  "forward": {
+    "original serial CRC": {
+      "source_sha256": "a9c75ba398e1d0b13192c338a1e838097e787989c3eab229e48351aadf4583ed",
+      "original_source_sha256": "e591ed2b19bedfa709fb0d8692f11153cee19e71c5b63ea59bc08d477bd6826b",
+      "correctness_status": "passed_testbench",
+      "testbench_passed": true,
+      "formal_status": "not_run",
+      "metrics": {
+        "critical_path_unit_delay": 7,
+        "optimized_ir_node_count": 70,
+        "optimized_ir_operation_counts": {
+          "and": 8,
+          "bit_slice": 24,
+          "concat": 9,
+          "literal": 9,
+          "sign_ext": 8,
+          "xor": 12
+        },
+        "secondary_critical_path_estimate_ps": 198
+      },
+      "score": 0.125,
+      "is_baseline": true,
+      "ir_signature": "(message:bits[32])->bits[32]",
+      "feedback": "Passed 1 protected DSLX tests and fixed XLS codegen. Formal: not_run. Unit-model path: 7.",
+      "elapsed_seconds": 0.09569845400000077
+    },
+    "fn twice(x: u8) -> u8 {\n    let v = x;\n    let u32_value = v << 1;\n    let u8_value = if v >= u8:128 { u8:0x1d } else { u8:0 };\n    u32_value ^ u8_value\n}": {
+      "source_sha256": "f4b5750eade5a35f474a0c5347464b200a4c1187313171357362873d1bde245c",
+      "original_source_sha256": "e591ed2b19bedfa709fb0d8692f11153cee19e71c5b63ea59bc08d477bd6826b",
+      "correctness_status": "rejected",
+      "testbench_passed": false,
+      "formal_status": "not_run",
+      "metrics": {},
+      "score": 0.0,
+      "is_baseline": false,
+      "feedback": "protected_tests: /tmp/aes-search-dec7/forward/evaluation/candidates/f4b5750eade5a35f474a0c5347464b200a4c1187313171357362873d1bde245c/protected_tests.x:2:1-2:3\n0001: fn twice(x: u8) -> u8 {\n0002: fn twice(x: u8) -> u8 {\n~~~~~~^^ ParseError: Expected start of an expression; got: keyword:fn\n0003:     let v = x;\n0004:     let u32_value = v << 1;\n",
+      "elapsed_seconds": 0.015208593000011206
+    }
+  },
+  "inverse": {}
+}

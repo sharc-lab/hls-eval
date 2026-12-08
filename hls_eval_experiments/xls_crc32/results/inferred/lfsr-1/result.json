@@ -1,0 +1,92 @@
+{
+  "steps": 1,
+  "baseline": {
+    "source_sha256": "5b0d928d260940ca12752c2b0114a75bccaf38056bd50aa19def0ae9d4c4d24c",
+    "original_source_sha256": "ae2b8e7425febde71f8adb635c3d0c82403b179496151b9e02ce849babf69c33",
+    "correctness_status": "passed_testbench",
+    "testbench_passed": true,
+    "formal_status": "not_run",
+    "metrics": {
+      "critical_path_unit_delay": 3,
+      "optimized_ir_node_count": 7,
+      "optimized_ir_operation_counts": {
+        "bit_slice": 5,
+        "concat": 1,
+        "xor": 1
+      },
+      "secondary_critical_path_estimate_ps": 94
+    },
+    "score": 0.25,
+    "is_baseline": true,
+    "ir_signature": "(message:bits[32])->bits[32]",
+    "feedback": "Passed 1 protected DSLX tests and fixed XLS codegen. Formal: not_run. Unit-model path: 3.",
+    "elapsed_seconds": 0.04535471599956509
+  },
+  "replayed": {
+    "source_sha256": "5705aaa9563c3fc46a8b41a12693157e37e70432b35e9a47f97a50be2380bfca",
+    "original_source_sha256": "ae2b8e7425febde71f8adb635c3d0c82403b179496151b9e02ce849babf69c33",
+    "correctness_status": "passed_testbench",
+    "testbench_passed": true,
+    "formal_status": "proven_equivalent",
+    "metrics": {
+      "critical_path_unit_delay": 4,
+      "optimized_ir_node_count": 7,
+      "optimized_ir_operation_counts": {
+        "bit_slice": 4,
+        "concat": 1,
+        "xor": 1,
+        "xor_reduce": 1
+      },
+      "secondary_critical_path_estimate_ps": 123
+    },
+    "score": 0.2,
+    "is_baseline": false,
+    "ir_signature": "(message:bits[32])->bits[32]",
+    "feedback": "Passed 1 protected DSLX tests and fixed XLS codegen. Formal: proven_equivalent. Unit-model path: 4.",
+    "elapsed_seconds": 0.06028965800032893
+  },
+  "inference": {
+    "operations": {
+      "bit_slice": 5,
+      "concat": 1,
+      "xor": 1
+    },
+    "base": 0,
+    "columns": [
+      3,
+      5,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024,
+      2048,
+      4096,
+      8192,
+      16384,
+      32768,
+      65536,
+      131072,
+      262144,
+      524288,
+      1048576,
+      2097152,
+      4194305,
+      8388608,
+      16777216,
+      33554432,
+      67108864,
+      134217728,
+      268435456,
+      536870912,
+      1073741824,
+      2147483648,
+      1
+    ],
+    "optimized_ir_sha256": "ffc6b0b9769532ce8d40ae6a923c0e27c13a04ce3753d185dc594ce579b4bc8b",
+    "source_sha256": "5705aaa9563c3fc46a8b41a12693157e37e70432b35e9a47f97a50be2380bfca"
+  }
+}

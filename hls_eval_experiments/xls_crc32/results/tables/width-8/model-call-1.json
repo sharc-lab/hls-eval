@@ -1,0 +1,26 @@
+{
+  "call": 1,
+  "request": {
+    "model": "qwen2.5-coder:3b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "The function already contains t0, a u32[256] constant holding the CRC of each possible input byte in ascending order. Return the lookup indexed by message. Return only the DSLX return expression in one fenced code block. No function or declarations. message is u8.\noriginal serial CRC\n# Example 1\n## Feedback\nPassed 1 protected DSLX tests and fixed XLS codegen. Formal: not_run. Unit-model path: 25.\n\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "num_predict": 256,
+      "temperature": 0
+    }
+  },
+  "timeout_seconds": 60,
+  "response": "```dslx\nreturn t0[message];\n```",
+  "done_reason": "stop",
+  "usage": {
+    "prompt_eval_count": 127,
+    "eval_count": 12,
+    "total_duration": 2695354484
+  },
+  "elapsed_seconds": 2.7045030699998733
+}

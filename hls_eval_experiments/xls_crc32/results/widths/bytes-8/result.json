@@ -1,0 +1,53 @@
+{
+  "bytes": 8,
+  "zlib_vectors": 131,
+  "baseline": {
+    "source_sha256": "925091f76c1bd444dfe76b24f3f732f6285630d4ff3f4077e70f143eb81901d9",
+    "original_source_sha256": "ffbbce35c2e3f2b003ffe0a195421fe5052ad582fff39aeb05562380d91f6eb3",
+    "correctness_status": "passed_testbench",
+    "testbench_passed": true,
+    "formal_status": "not_run",
+    "metrics": {
+      "critical_path_unit_delay": 194,
+      "optimized_ir_node_count": 1615,
+      "optimized_ir_operation_counts": {
+        "bit_slice": 779,
+        "concat": 309,
+        "literal": 1,
+        "not": 31,
+        "sign_ext": 63,
+        "xor": 432
+      },
+      "secondary_critical_path_estimate_ps": 3104
+    },
+    "score": 0.005128205128205128,
+    "is_baseline": true,
+    "ir_signature": "(message:bits[64])->bits[32]",
+    "feedback": "Passed 1 protected DSLX tests and fixed XLS codegen. Formal: not_run. Unit-model path: 194.",
+    "elapsed_seconds": 1.5228223520007305
+  },
+  "replayed": {
+    "source_sha256": "ed3bf83816bf4bbc5c4c36479f31176e4125b23d1fa905e7bcdbddd002047c9e",
+    "original_source_sha256": "ffbbce35c2e3f2b003ffe0a195421fe5052ad582fff39aeb05562380d91f6eb3",
+    "correctness_status": "passed_testbench",
+    "testbench_passed": true,
+    "formal_status": "inconclusive_timeout",
+    "metrics": {
+      "critical_path_unit_delay": 5,
+      "optimized_ir_node_count": 380,
+      "optimized_ir_operation_counts": {
+        "bit_slice": 197,
+        "concat": 1,
+        "not": 17,
+        "xor": 32,
+        "xor_reduce": 133
+      },
+      "secondary_critical_path_estimate_ps": 332
+    },
+    "score": 0.16666666666666666,
+    "is_baseline": false,
+    "ir_signature": "(message:bits[64])->bits[32]",
+    "feedback": "Passed 1 protected DSLX tests and fixed XLS codegen. Formal: inconclusive_timeout. Unit-model path: 5.",
+    "elapsed_seconds": 61.02935591900041
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "new_calls": 0,
+  "whole_helper_replay": {
+    "fn twice(x: u8) -> u8 {\n    let v = x;\n    let u32_value = v << 1;\n    let u8_value = if v >= u8:128 { u8:0x1d } else { u8:0 };\n    u32_value ^ u8_value\n}": {
+      "forward": {
+        "source_sha256": "962e1a3075e1ba6bd1cf4c8951857f1b5a44cbbf06e80fb348c34e406da6de6a",
+        "original_source_sha256": "e591ed2b19bedfa709fb0d8692f11153cee19e71c5b63ea59bc08d477bd6826b",
+        "correctness_status": "rejected",
+        "testbench_passed": false,
+        "formal_status": "not_run",
+        "metrics": {},
+        "score": 0.0,
+        "is_baseline": false,
+        "feedback": "protected_tests: [ RUN UNITTEST  ] reference_vectors\n/tmp/aes-replay-dec7/forward/evaluation/candidates/962e1a3075e1ba6bd1cf4c8951857f1b5a44cbbf06e80fb348c34e406da6de6a/protected_tests.x:25:14-25:52\n0023:     assert_eq(main(u32:0), u32:0);\n0024:     assert_eq(main(u32:4294967295), u32:4294967295);\n0025:     assert_eq(main(u32:3675476805), u32:2387452348);\n~~~~~~~~~~~~~~~~~~~^------------------------------------^ FailureError: The program being interpreted failed!\n  lhs: u32:2286789050\n  rhs: u32:2387452348\n  were not equal\n0026:     assert_eq(main(u32:2387452348), u32:3444589830);\n0027:     assert_eq(main(u32:1), u32:16843522);\n[        FAILED ] reference_vectors\n[===============] 1 test(s) ran; 1 failed; 0 skipped.\n",
+        "elapsed_seconds": 0.030020195000020067
+      },
+      "inverse": {
+        "source_sha256": "9d9fbf68df31c960fb9fd6edf1f2b6da26fadee152ad1dada8ff387bc224c288",
+        "original_source_sha256": "97617607615a2b5e1ba02e015c28fd0fb50b402522a18361f0e52738d58b3d3a",
+        "correctness_status": "rejected",
+        "testbench_passed": false,
+        "formal_status": "not_run",
+        "metrics": {},
+        "score": 0.0,
+        "is_baseline": false,
+        "feedback": "protected_tests: [ RUN UNITTEST  ] reference_vectors\n/tmp/aes-replay-dec7/inverse/evaluation/candidates/9d9fbf68df31c960fb9fd6edf1f2b6da26fadee152ad1dada8ff387bc224c288/protected_tests.x:31:14-31:51\n0029:     assert_eq(main(u32:0), u32:0);\n0030:     assert_eq(main(u32:4294967295), u32:4294967295);\n0031:     assert_eq(main(u32:3675476805), u32:849616213);\n~~~~~~~~~~~~~~~~~~~^-----------------------------------^ FailureError: The program being interpreted failed!\n  lhs: u32:750126401\n  rhs: u32:849616213\n  were not equal\n0032:     assert_eq(main(u32:2387452348), u32:3675476805);\n0033:     assert_eq(main(u32:1), u32:151849742);\n[        FAILED ] reference_vectors\n[===============] 1 test(s) ran; 1 failed; 0 skipped.\n",
+        "elapsed_seconds": 0.032315987000060886
+      }
+    }
+  }
+}

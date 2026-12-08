@@ -1,0 +1,75 @@
+{
+  "reference_vectors": 164,
+  "automatic_inference": "recovered identical source",
+  "baseline": {
+    "source_sha256": "a9c75ba398e1d0b13192c338a1e838097e787989c3eab229e48351aadf4583ed",
+    "original_source_sha256": "e591ed2b19bedfa709fb0d8692f11153cee19e71c5b63ea59bc08d477bd6826b",
+    "correctness_status": "passed_testbench",
+    "testbench_passed": true,
+    "formal_status": "not_run",
+    "metrics": {
+      "critical_path_unit_delay": 7,
+      "optimized_ir_node_count": 70,
+      "optimized_ir_operation_counts": {
+        "and": 8,
+        "bit_slice": 24,
+        "concat": 9,
+        "literal": 9,
+        "sign_ext": 8,
+        "xor": 12
+      },
+      "secondary_critical_path_estimate_ps": 198
+    },
+    "score": 0.125,
+    "is_baseline": true,
+    "ir_signature": "(message:bits[32])->bits[32]",
+    "feedback": "Passed 1 protected DSLX tests and fixed XLS codegen. Formal: not_run. Unit-model path: 7.",
+    "elapsed_seconds": 0.09750905900000362
+  },
+  "replay": {
+    "source_sha256": "3434ce612fa513dcb9393f7d5bac45f0c63fa768e4df59b0cdd0a481ef593467",
+    "original_source_sha256": "e591ed2b19bedfa709fb0d8692f11153cee19e71c5b63ea59bc08d477bd6826b",
+    "correctness_status": "passed_testbench",
+    "testbench_passed": true,
+    "formal_status": "proven_equivalent",
+    "metrics": {
+      "critical_path_unit_delay": 4,
+      "optimized_ir_node_count": 127,
+      "optimized_ir_operation_counts": {
+        "bit_slice": 63,
+        "concat": 1,
+        "xor": 32,
+        "xor_reduce": 31
+      },
+      "secondary_critical_path_estimate_ps": 170
+    },
+    "score": 0.2,
+    "is_baseline": false,
+    "ir_signature": "(message:bits[32])->bits[32]",
+    "feedback": "Passed 1 protected DSLX tests and fixed XLS codegen. Formal: proven_equivalent. Unit-model path: 4.",
+    "elapsed_seconds": 0.12702848600000038
+  },
+  "direct": {
+    "source_sha256": "1fb1cd12e89a918e9e80196e0936dbdb6bf6c249dc75d6262098e83637022750",
+    "original_source_sha256": "e591ed2b19bedfa709fb0d8692f11153cee19e71c5b63ea59bc08d477bd6826b",
+    "correctness_status": "passed_testbench",
+    "testbench_passed": true,
+    "formal_status": "proven_equivalent",
+    "metrics": {
+      "critical_path_unit_delay": 4,
+      "optimized_ir_node_count": 127,
+      "optimized_ir_operation_counts": {
+        "bit_slice": 63,
+        "concat": 1,
+        "xor": 32,
+        "xor_reduce": 31
+      },
+      "secondary_critical_path_estimate_ps": 170
+    },
+    "score": 0.2,
+    "is_baseline": false,
+    "ir_signature": "(message:bits[32])->bits[32]",
+    "feedback": "Passed 1 protected DSLX tests and fixed XLS codegen. Formal: proven_equivalent. Unit-model path: 4.",
+    "elapsed_seconds": 0.1571824850000212
+  }
+}

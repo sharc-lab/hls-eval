@@ -1,0 +1,74 @@
+{
+  "reference_vectors": 164,
+  "automatic_inference": "Unsupported IR node:   GF_MUL_14_TBL: bits[8][256] = literal(value=[0, 14, 28, 18, 56, 54, 36, 42, 112, 126, 108, 98, 72, 70, 84, 90, 224, 238, 252, 242, 216, 214, 196, 202, 144, 158, 140, 130, 168, 166, 180, 186, 219, 213, 199, 201, 227, 237, 255, 241, 171, 165, 183, 185, 147, 157, 143, 129, 59, 53, 39, 41, 3, 13, 31, 17, 75, 69, 87, 89, 115, 125, 111, 97, 173, 163, 177, 191, 149, 155, 137, 135, 221, 211, 193, 207, 229, 235, 249, 247, 77, 67, 81, 95, 117, 123, 105, 103, 61, 51, 33, 47, 5, 11, 25, 23, 118, 120, 106, 100, 78, 64, 82, 92, 6, 8, 26, 20, 62, 48, 34, 44, 150, 152, 138, 132, 174, 160, 178, 188, 230, 232, 250, 244, 222, 208, 194, 204, 65, 79, 93, 83, 121, 119, 101, 107, 49, 63, 45, 35, 9, 7, 21, 27, 161, 175, 189, 179, 153, 151, 133, 139, 209, 223, 205, 195, 233, 231, 245, 251, 154, 148, 134, 136, 162, 172, 190, 176, 234, 228, 246, 248, 210, 220, 206, 192, 122, 116, 102, 104, 66, 76, 94, 80, 10, 4, 22, 24, 50, 60, 46, 32, 236, 226, 240, 254, 212, 218, 200, 198, 156, 146, 128, 142, 164, 170, 184, 182, 12, 2, 16, 30, 52, 58, 40, 38, 124, 114, 96, 110, 68, 74, 88, 86, 55, 57, 43, 37, 15, 1, 19, 29, 71, 73, 91, 85, 127, 113, 99, 109, 215, 217, 203, 197, 239, 225, 243, 253, 167, 169, 187, 181, 159, 145, 131, 141], id=204, pos=[(0,163,34), (0,227,15), (0,234,28)])",
+  "baseline": {
+    "source_sha256": "6f40c3d7bc6c3b657d14eda764c7905d01ead9409baea696d84d2a12456ef8d5",
+    "original_source_sha256": "97617607615a2b5e1ba02e015c28fd0fb50b402522a18361f0e52738d58b3d3a",
+    "correctness_status": "passed_testbench",
+    "testbench_passed": true,
+    "formal_status": "not_run",
+    "metrics": {
+      "critical_path_unit_delay": 4,
+      "optimized_ir_node_count": 29,
+      "optimized_ir_operation_counts": {
+        "array_index": 16,
+        "bit_slice": 4,
+        "concat": 1,
+        "literal": 4,
+        "xor": 4
+      },
+      "secondary_critical_path_estimate_ps": 516
+    },
+    "score": 0.2,
+    "is_baseline": true,
+    "ir_signature": "(message:bits[32])->bits[32]",
+    "feedback": "Passed 1 protected DSLX tests and fixed XLS codegen. Formal: not_run. Unit-model path: 4.",
+    "elapsed_seconds": 0.17182562099999643
+  },
+  "replay": {
+    "source_sha256": "3562b7825e5f9fc98faf2a527daa63f1147c944030a3471ee7fc2e8150ddbcfd",
+    "original_source_sha256": "97617607615a2b5e1ba02e015c28fd0fb50b402522a18361f0e52738d58b3d3a",
+    "correctness_status": "passed_testbench",
+    "testbench_passed": true,
+    "formal_status": "inconclusive_timeout",
+    "metrics": {
+      "critical_path_unit_delay": 4,
+      "optimized_ir_node_count": 203,
+      "optimized_ir_operation_counts": {
+        "bit_slice": 101,
+        "concat": 1,
+        "xor": 32,
+        "xor_reduce": 69
+      },
+      "secondary_critical_path_estimate_ps": 265
+    },
+    "score": 0.2,
+    "is_baseline": false,
+    "ir_signature": "(message:bits[32])->bits[32]",
+    "feedback": "Passed 1 protected DSLX tests and fixed XLS codegen. Formal: inconclusive_timeout. Unit-model path: 4.",
+    "elapsed_seconds": 60.11557653999999
+  },
+  "direct": {
+    "source_sha256": "d6aa014389e3516c3a2500296190608c5720636e36a2db7af45f260255c5f737",
+    "original_source_sha256": "97617607615a2b5e1ba02e015c28fd0fb50b402522a18361f0e52738d58b3d3a",
+    "correctness_status": "passed_testbench",
+    "testbench_passed": true,
+    "formal_status": "inconclusive_timeout",
+    "metrics": {
+      "critical_path_unit_delay": 4,
+      "optimized_ir_node_count": 203,
+      "optimized_ir_operation_counts": {
+        "bit_slice": 101,
+        "concat": 1,
+        "xor": 32,
+        "xor_reduce": 69
+      },
+      "secondary_critical_path_estimate_ps": 265
+    },
+    "score": 0.2,
+    "is_baseline": false,
+    "ir_signature": "(message:bits[32])->bits[32]",
+    "feedback": "Passed 1 protected DSLX tests and fixed XLS codegen. Formal: inconclusive_timeout. Unit-model path: 4.",
+    "elapsed_seconds": 60.19316091499999
+  }
+}

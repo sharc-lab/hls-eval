@@ -1,0 +1,46 @@
+{
+  "calls": 1,
+  "selected": {
+    "body": "original serial CRC"
+  },
+  "forward": {
+    "original serial CRC": {
+      "source_sha256": "a9c75ba398e1d0b13192c338a1e838097e787989c3eab229e48351aadf4583ed",
+      "original_source_sha256": "e591ed2b19bedfa709fb0d8692f11153cee19e71c5b63ea59bc08d477bd6826b",
+      "correctness_status": "passed_testbench",
+      "testbench_passed": true,
+      "formal_status": "not_run",
+      "metrics": {
+        "critical_path_unit_delay": 7,
+        "optimized_ir_node_count": 70,
+        "optimized_ir_operation_counts": {
+          "and": 8,
+          "bit_slice": 24,
+          "concat": 9,
+          "literal": 9,
+          "sign_ext": 8,
+          "xor": 12
+        },
+        "secondary_critical_path_estimate_ps": 198
+      },
+      "score": 0.125,
+      "is_baseline": true,
+      "ir_signature": "(message:bits[32])->bits[32]",
+      "feedback": "Passed 1 protected DSLX tests and fixed XLS codegen. Formal: not_run. Unit-model path: 7.",
+      "elapsed_seconds": 0.07531062300000713
+    },
+    "fn twice(x: u8) -> u8 {\n    let high_bit_set = (x & 0x80) != 0;\n    let shifted_left = x << 1;\n    let result = if high_bit_set {\n        shifted_left ^ 0x1b\n    } else {\n        shifted_left\n    };\n    result\n}\n\nfn twice(x: u8) -> u8 {\n    let high_bit_set = (x & 0x80) != 0;\n    let shifted_left = x << 1;\n    let result = if high_bit_set {\n        shifted_left ^ 0x1b\n    } else {\n        shifted_left\n    };\n    result\n}": {
+      "source_sha256": "ed82810b4552441d541105a733a060014a6dd17fd650c5a65537168f7a3f1578",
+      "original_source_sha256": "e591ed2b19bedfa709fb0d8692f11153cee19e71c5b63ea59bc08d477bd6826b",
+      "correctness_status": "rejected",
+      "testbench_passed": false,
+      "formal_status": "not_run",
+      "metrics": {},
+      "score": 0.0,
+      "is_baseline": false,
+      "feedback": "protected_tests: /tmp/aes-whole-dec7/forward/evaluation/candidates/ed82810b4552441d541105a733a060014a6dd17fd650c5a65537168f7a3f1578/protected_tests.x:12:4-12:9\n0010: }\n0011: \n0012: fn twice(x: u8) -> u8 {\n~~~~~~~~~^---^ ParseError: Function 'twice' is defined in this module multiple times; previously @ /tmp/aes-whole-dec7/forward/evaluation/candidates/ed82810b4552441d541105a733a060014a6dd17fd650c5a65537168f7a3f1578/protected_tests.x:1:1-10:2'\n0013:     let high_bit_set = (x & 0x80) != 0;\n0014:     let shifted_left = x << 1;\n",
+      "elapsed_seconds": 0.005190437000010206
+    }
+  },
+  "inverse": {}
+}

@@ -1,0 +1,24 @@
+{
+  "source_sha256": "3365563d9466b734c31d900b4a9395cbbbbc7c64155552a8971290f3a6c4b7d7",
+  "original_source_sha256": "97617607615a2b5e1ba02e015c28fd0fb50b402522a18361f0e52738d58b3d3a",
+  "correctness_status": "passed_testbench",
+  "testbench_passed": true,
+  "formal_status": "inconclusive_timeout",
+  "metrics": {
+    "critical_path_unit_delay": 16,
+    "optimized_ir_node_count": 74,
+    "optimized_ir_operation_counts": {
+      "bit_slice": 28,
+      "concat": 13,
+      "literal": 2,
+      "sign_ext": 8,
+      "xor": 23
+    },
+    "secondary_critical_path_estimate_ps": 401
+  },
+  "score": 0.058823529411764705,
+  "is_baseline": false,
+  "ir_signature": "(message:bits[32])->bits[32]",
+  "feedback": "Passed 1 protected DSLX tests and fixed XLS codegen. Formal: inconclusive_timeout. Unit-model path: 16.",
+  "elapsed_seconds": 60.129674276
+}

@@ -1,0 +1,59 @@
+{
+  "new_calls": 0,
+  "whole_helper_replay": {
+    "fn twice(x: u8) -> u8 {\n    let high_bit_set = x & 0x80 != 0;\n    let shifted_left = x << 1;\n    let result = if high_bit_set { shifted_left ^ 0x1b } else { shifted_left };\n    result\n}": {
+      "forward": {
+        "source_sha256": "1be7ea17cf602e68b353a195176c94de0ec3c00be929acd4ba9ba53a3d917268",
+        "original_source_sha256": "e591ed2b19bedfa709fb0d8692f11153cee19e71c5b63ea59bc08d477bd6826b",
+        "correctness_status": "passed_testbench",
+        "testbench_passed": true,
+        "formal_status": "proven_equivalent",
+        "metrics": {
+          "critical_path_unit_delay": 9,
+          "optimized_ir_node_count": 75,
+          "optimized_ir_operation_counts": {
+            "and": 8,
+            "bit_slice": 24,
+            "concat": 9,
+            "literal": 9,
+            "sign_ext": 8,
+            "xor": 17
+          },
+          "secondary_critical_path_estimate_ps": 213
+        },
+        "score": 0.1,
+        "is_baseline": false,
+        "ir_signature": "(message:bits[32])->bits[32]",
+        "feedback": "Passed 1 protected DSLX tests and fixed XLS codegen. Formal: proven_equivalent. Unit-model path: 9.",
+        "elapsed_seconds": 0.07361464099994919
+      },
+      "inverse": {
+        "source_sha256": "6a78181264b3d4e2b9b8d4efe0fd2c2e1366327ba8edb07fc72ed4afa65e75a5",
+        "original_source_sha256": "97617607615a2b5e1ba02e015c28fd0fb50b402522a18361f0e52738d58b3d3a",
+        "correctness_status": "passed_testbench",
+        "testbench_passed": true,
+        "formal_status": "inconclusive_timeout",
+        "metrics": {
+          "critical_path_unit_delay": 18,
+          "optimized_ir_node_count": 135,
+          "optimized_ir_operation_counts": {
+            "and": 14,
+            "bit_slice": 44,
+            "concat": 15,
+            "literal": 15,
+            "not": 2,
+            "sel": 4,
+            "sign_ext": 12,
+            "xor": 29
+          },
+          "secondary_critical_path_estimate_ps": 435
+        },
+        "score": 0.05263157894736842,
+        "is_baseline": false,
+        "ir_signature": "(message:bits[32])->bits[32]",
+        "feedback": "Passed 1 protected DSLX tests and fixed XLS codegen. Formal: inconclusive_timeout. Unit-model path: 18.",
+        "elapsed_seconds": 60.12722060500005
+      }
+    }
+  }
+}
